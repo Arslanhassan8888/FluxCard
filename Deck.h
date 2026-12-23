@@ -1,0 +1,48 @@
+#pragma once
+#pragma once
+
+#include <vector>
+#include "Card.h"
+
+/**
+ * @brief Manages the Flux Deck and its collection of cards.
+ */
+class Deck
+{
+private:
+    // Stores pointers to the available Card objects.
+    std::vector<Card*> cards;
+
+public:
+    /**
+     * @brief Creates a complete deck of 50 unique cards.
+     */
+    Deck();
+
+    /**
+     * @brief Releases the dynamically allocated Card objects.
+     */
+    ~Deck();
+
+    /**
+     * @brief Randomises the order of cards in the deck.
+     */
+    void shuffleCards();
+
+    /**
+     * @brief Returns the number of available cards.
+     * @return The number of cards remaining in the deck.
+     */
+    int getSize() const;
+
+    /**
+     * @brief Returns a pointer to a card at the specified position.
+     * @param index Position of the card in the deck.
+     * @return A pointer to the card, or nullptr if the index is invalid.
+     */
+    Card* getCard(int index) const;
+
+    // Prevent accidental copying of the owning Deck object.
+    Deck(const Deck&) = delete;
+    Deck& operator=(const Deck&) = delete;
+};
