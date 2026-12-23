@@ -1,8 +1,6 @@
 // flux_cards.cpp : Contains the main function and game functionality.
 
 #include <iostream>
-#include <cstdlib>    // Needed for rand() and srand().
-#include <ctime>      // Needed for time().
 #include <vector>     // Required for storing card pointers.
 #include <algorithm>  // Required for shuffling.
 #include <random>     // Required for random number generation.
@@ -10,9 +8,6 @@
 
 using namespace std;
 
-bool get_charge(int counter);
-string get_suit();
-char get_value();
 void create_deck(vector<Card*>& flux_deck);
 void shuffle_cards(vector<Card*>& flux_deck);
 void test_shuffle(vector<Card*>& flux_deck);
@@ -21,9 +16,6 @@ int get_card_value(char card_value);
 
 int main()
 {
-    // Get a different random number each time the program runs.
-    srand(time(0));
-
     // Create a vector of pointers to Card objects.
     // Pointers allow cards to be accessed without copying the objects.
     vector<Card*> flux_deck;
@@ -99,6 +91,7 @@ int get_card_value(char the_card_value)
 
     return int_value;
 }
+
 /**
  * @brief Creates a complete deck of 50 unique Flux Deck cards.
  * @param flux_deck Reference to the deck of card pointers.
@@ -164,42 +157,4 @@ void shuffle_cards(vector<Card*>& flux_deck)
 
     // Shuffle the card pointers.
     shuffle(flux_deck.begin(), flux_deck.end(), generator);
-}
-
-// Return the value for each card.
-char get_value()
-{
-    char values[5] = { 'A', 'B', 'C', 'D', 'E' };
-
-    int randomNum = rand() % 5;
-
-    return values[randomNum];
-}
-
-// Return the suit for each card.
-string get_suit()
-{
-    string suits[5] = { "Mercury", "Venus", "Mars", "Jupiter", "Saturn" };
-
-    // Generate a random number between 0 and 4.
-    int randomNum = rand() % 5;
-
-    return suits[randomNum];
-}
-
-// Get the charge for each card.
-bool get_charge(int counter)
-{
-    bool theCharge;
-
-    if (counter % 2 == 0)
-    {
-        theCharge = true;
-    }
-    else
-    {
-        theCharge = false;
-    }
-
-    return theCharge;
 }
