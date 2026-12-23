@@ -79,16 +79,54 @@ as the winner.
 
 **Test:** Check whether the generated cards are unique.
 
-**Method:** Manual inspection of the initial output
-from Test 03.
+**Method:** Manual inspection of the program output during Tests 03 and 06.
 
 **Result:** FAIL
 
 **Problem encountered:**
 
-The card B of Venus with a negative charge appeared twice.
-The game requires 50 unique cards.
+Two identical cards (A of Venus with a positive charge) appeared in the shuffled deck during Test 06. This confirms that the current random generation algorithm does not guarantee 50 unique cards.
+
+**Evidence:**
+
+![Duplicate card generation](evidence/TC-006-card-integration-runtime.png)
 
 **Solution:** Pending.
 
 **Retest:** Pending.
+
+## Card Class Integration – 23/12/2026
+
+### Test 05 – Card Class Compilation
+
+**Test:** Verify that the Card class is correctly integrated into the existing application.
+
+**Method:** Build the project using Visual Studio (Ctrl + Shift + B).
+
+**Result:** PASS
+
+Both Card.cpp and flux_cards.cpp compiled successfully. The private attribute access errors were resolved using getter methods. The previously identified C4244 warning remains.
+
+**Evidence:**
+
+![Card class compilation](evidence/TC-005-card-integration-build.png)
+
+---
+
+### Test 06 – Card Class Runtime Verification
+
+**Test:** Verify that the existing functionality continues working after integrating the Card class.
+
+**Method:** Execute the compiled application using Developer PowerShell.
+
+```powershell
+.\x64\Debug\FluxCard.exe
+```
+
+**Result:** PASS
+
+The application displayed cards before and after shuffling and correctly announced the human player as the winner according to the existing comparison logic.
+
+**Evidence:**
+
+![Card class runtime verification](evidence/TC-006-card-integration-runtime.png)
