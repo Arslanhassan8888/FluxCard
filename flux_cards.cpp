@@ -94,11 +94,14 @@ int get_card_value(char the_card_value)
 }
 
 /**
- * @brief Displays up to five cards in the deck for testing.
+ * @brief Displays the deck size and up to five cards for testing.
  * @param flux_deck Reference to the deck.
  */
 void test_shuffle(const Deck& flux_deck)
 {
+    // Display the total number of available cards.
+    cout << "Total cards: " << flux_deck.getSize() << endl;
+
     // Display the first five available cards.
     for (int i = 0; i < 5 && i < flux_deck.getSize(); i++)
     {
