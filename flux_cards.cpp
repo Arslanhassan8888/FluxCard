@@ -7,15 +7,12 @@
 #include <vector> //need for vectors
 #include <algorithm> // Required for shuffling.
 #include <random>    // Required for random number generation.
+#include "Card.h" // Required for the Card class.
 
 
 using namespace std;
 
-struct Card {
-	char value;
-	string suit;
-	bool charge;
-};
+
 
 bool get_charge(int counter);
 string get_suit();
@@ -55,8 +52,8 @@ void play_game(vector <Card*>& flux_deck) {
 	Card* computer_card = flux_deck[0];
 	Card* human_card = flux_deck[1];
 
-	int computer_value = get_card_value(computer_card->value);
-	int human_value = get_card_value(human_card->value);
+	int computer_value = get_card_value(computer_card->getValue());
+	int human_value = get_card_value(human_card->getValue());
 	if (computer_value > human_value) {
 		cout << "Computer wins!";
 	}
@@ -107,10 +104,19 @@ void create_deck(vector <Card*>& flux_deck) {
 	}
 }
 
-void test_shuffle(vector <Card*>& flux_deck) {
-	//notice the two different ways of writing the values of the cards
-	for (int i = 0; i < 5; i++) {
-		cout << flux_deck[i]->value << " of " << (*flux_deck[i]).suit << " with a " << (*flux_deck[i]).charge << " charge" << endl;
+/**
+ * @brief Displays the first five cards in the deck for testing.
+ * @param flux_deck Reference to the deck of card pointers.
+ */
+void test_shuffle(vector<Card*>& flux_deck)
+{
+	// Display the attributes of the first five cards.
+	for (int i = 0; i < 5; i++)
+	{
+		cout << flux_deck[i]->getValue()
+			<< " of " << flux_deck[i]->getSuit()
+			<< " with a " << flux_deck[i]->getCharge()
+			<< " charge" << endl;
 	}
 }
 
