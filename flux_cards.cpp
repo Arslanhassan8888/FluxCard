@@ -121,11 +121,12 @@ void test_shuffle(vector <Card*>& flux_deck) {
 void shuffle_cards(vector<Card*>& flux_deck)
 {
 	// Initialise a random number generator.
-	std::random_device randomDevice;
-	std::mt19937 generator(randomDevice());
+	random_device randomDevice;
+	mt19937 generator(randomDevice());
 
 	// Shuffle the card pointers.
-	std::shuffle(flux_deck.begin(), flux_deck.end(), generator);
+	shuffle(flux_deck.begin(), flux_deck.end(), generator);
+
 }
 //return the value for each card
 char get_value() {
