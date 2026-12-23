@@ -5,7 +5,8 @@
 #include <cstdlib> // Needed for rand() and srand()
 #include <ctime>   // Needed for time()
 #include <vector> //need for vectors
-#include <algorithm> //needed for the random shuffle
+#include <algorithm> // Required for shuffling.
+#include <random>    // Required for random number generation.
 
 
 using namespace std;
@@ -113,11 +114,19 @@ void test_shuffle(vector <Card*>& flux_deck) {
 	}
 }
 
-//we send in a vector of points - no need to return a value
-void shuffle_cards(vector <Card*>& flux_deck) {
-	random_shuffle(flux_deck.begin(), flux_deck.end());
-}
+/**
+ * @brief Randomises the order of cards in the deck.
+ * @param flux_deck Reference to the deck of card pointers.
+ */
+void shuffle_cards(vector<Card*>& flux_deck)
+{
+	// Initialise a random number generator.
+	std::random_device randomDevice;
+	std::mt19937 generator(randomDevice());
 
+	// Shuffle the card pointers.
+	std::shuffle(flux_deck.begin(), flux_deck.end(), generator);
+}
 //return the value for each card
 char get_value() {
 	char values[5] = { 'A', 'B', 'C', 'D', 'E'};
