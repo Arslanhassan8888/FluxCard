@@ -1,51 +1,52 @@
 // flux_cards.cpp : Contains the main function and game functionality.
 
 #include <iostream>
-#include <vector>     // Required for storing card pointers.
-#include <algorithm>  // Required for shuffling.
-#include <random>     // Required for random number generation.
-#include "Card.h"     // Required for the Card class.
+#include "Deck.h" // Required for the Deck class.
 
 using namespace std;
 
-void create_deck(vector<Card*>& flux_deck);
-void shuffle_cards(vector<Card*>& flux_deck);
-void test_shuffle(vector<Card*>& flux_deck);
-void play_game(vector<Card*>& flux_deck);
+void test_shuffle(const Deck& flux_deck);
+void play_game(const Deck& flux_deck);
 int get_card_value(char card_value);
 
 int main()
 {
-    // Create a vector of pointers to Card objects.
-    // Pointers allow cards to be accessed without copying the objects.
-    vector<Card*> flux_deck;
-
-    // Populate the vector with cards.
-    create_deck(flux_deck);
+    // Create a complete deck of 50 unique cards.
+    Deck flux_deck;
 
     // Display the first five cards before shuffling.
     cout << "Before Shuffle" << endl;
     test_shuffle(flux_deck);
 
-    // Shuffle the deck and display the first five cards again.
-    shuffle_cards(flux_deck);
+    // Shuffle the deck.
+    flux_deck.shuffleCards();
 
+    // Display the first five cards after shuffling.
     cout << "After Shuffle" << endl;
     test_shuffle(flux_deck);
 
     // Play a single round.
     play_game(flux_deck);
+
+    return 0;
 }
 
 /**
  * @brief Plays a single round between the computer and human player.
- * @param flux_deck Reference to the deck of card pointers.
+ * @param flux_deck Reference to the deck.
  */
-void play_game(vector<Card*>& flux_deck)
+void play_game(const Deck& flux_deck)
 {
+    // Check that enough cards are available.
+    if (flux_deck.getSize() < 2)
+    {
+        cout << "Not enough cards to play a round." << endl;
+        return;
+    }
+
     // Select a card for each player.
-    Card* computer_card = flux_deck[0];
-    Card* human_card = flux_deck[1];
+    Card* computer_card = flux_deck.getCard(0);
+    Card* human_card = flux_deck.getCard(1);
 
     // Convert card letters into numerical values.
     int computer_value = get_card_value(computer_card->getValue());
@@ -93,68 +94,19 @@ int get_card_value(char the_card_value)
 }
 
 /**
- * @brief Creates a complete deck of 50 unique Flux Deck cards.
- * @param flux_deck Reference to the deck of card pointers.
- * @pre The deck must be empty.
+ * @brief Displays up to five cards in the deck for testing.
+ * @param flux_deck Reference to the deck.
  */
-void create_deck(vector<Card*>& flux_deck)
+void test_shuffle(const Deck& flux_deck)
 {
-    // Define the available card attributes.
-    char values[5] = { 'A', 'B', 'C', 'D', 'E' };
-
-    string suits[5] = {
-        "Mercury", "Venus", "Mars", "Jupiter", "Saturn"
-    };
-
-    bool charges[2] = { true, false };
-
-    // Generate every possible combination of card attributes.
-    for (int suitIndex = 0; suitIndex < 5; suitIndex++)
+    // Display the first five available cards.
+    for (int i = 0; i < 5 && i < flux_deck.getSize(); i++)
     {
-        for (int valueIndex = 0; valueIndex < 5; valueIndex++)
-        {
-            for (int chargeIndex = 0; chargeIndex < 2; chargeIndex++)
-            {
-                // Allocate a new Card object on the heap.
-                Card* theCard = new Card(
-                    values[valueIndex],
-                    suits[suitIndex],
-                    charges[chargeIndex]
-                );
+        Card* currentCard = flux_deck.getCard(i);
 
-                // Add the card pointer to the deck.
-                flux_deck.push_back(theCard);
-            }
-        }
-    }
-}
-
-/**
- * @brief Displays the first five cards in the deck for testing.
- * @param flux_deck Reference to the deck of card pointers.
- */
-void test_shuffle(vector<Card*>& flux_deck)
-{
-    // Display the attributes of the first five cards.
-    for (int i = 0; i < 5; i++)
-    {
-        cout << flux_deck[i]->getValue()
-            << " of " << flux_deck[i]->getSuit()
-            << " with a " << flux_deck[i]->getCharge()
+        cout << currentCard->getValue()
+            << " of " << currentCard->getSuit()
+            << " with a " << currentCard->getCharge()
             << " charge" << endl;
     }
-}
-
-/**
- * @brief Randomises the order of cards in the deck.
- * @param flux_deck Reference to the deck of card pointers.
- */
-void shuffle_cards(vector<Card*>& flux_deck)
-{
-    // Initialise a random number generator.
-    random_device randomDevice;
-    mt19937 generator(randomDevice());
-
-    // Shuffle the card pointers.
-    shuffle(flux_deck.begin(), flux_deck.end(), generator);
 }
