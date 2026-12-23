@@ -192,3 +192,42 @@ The improved implementation resolves the C++20 compatibility issue while preserv
 Compilation was successful. Runtime verification remains pending.
 The C4244 warning will be addressed during the deck generation improvement to avoid unnecessary refactoring.
 See Test 01 in [Testing Documentation](../testing/testing.md).
+
+## 5. Card Class Integration – 23/12/2026
+
+### Problem Analysis
+The Card class had previously been implemented, but the main application continued to use the original Card struct. This resulted in conflicting Card definitions and prevented the application from benefiting from encapsulation.
+The original implementation accessed card attributes directly, whereas the new class requires access through public getter methods.
+
+### ADR-003 – Card Class Integration
+
+**Decision:** Replace the original Card struct with the existing Card class and access card attributes through public getter methods.
+
+**Justification:** This approach supports encapsulation, maintainability and separation of responsibilities while preserving the original pointer-based implementation. Retaining the existing function names, parameters and gameplay logic reduces unnecessary changes.
+
+### Implementation
+
+The Card header was included in flux_cards.cpp, and the original Card struct was removed.
+Direct attribute access within play_game() and test_shuffle() was replaced with public getter methods.
+
+**Before:**
+
+```cpp
+int computer_value = get_card_value(computer_card->value);
+int human_value = get_card_value(human_card->value);
+```
+
+**After:**
+
+```cpp
+int computer_value = get_card_value(computer_card->getValue());
+int human_value = get_card_value(human_card->getValue());
+```
+
+The original card allocation statement was retained because it correctly invokes the Card constructor. Existing comments were updated, and Doxygen documentation was added to improve readability and maintainability.
+
+### Evaluation
+The Card class was successfully integrated while preserving the original gameplay behaviour. The improved implementation provides controlled access to card attributes without changing the existing vector of card pointers.
+Compilation and runtime verification were successful. However, duplicate card generation, missing memory deallocation and the C4244 warning remain outstanding.
+
+See Tests 05 and 06 in [Testing Documentation](../testing/testing.md).
