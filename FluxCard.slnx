@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="FluxCard.vcxproj" />
+  <Project Path="FluxCard.vcxproj" Id="552a9f19-eb66-4801-89b5-74b3f432f562" />
 </Solution>
