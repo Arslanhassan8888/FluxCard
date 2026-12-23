@@ -16,9 +16,20 @@
 - C4244: Possible data loss when converting time_t to
   unsigned int.
 
-**Solution:** Pending.
+![Compilation errors](evidence/TC-001-build-failure.png)
 
-**Retest:** Pending.
+**Solution:**
+
+Replaced random_shuffle() with std::shuffle() using
+std::random_device and std::mt19937.
+
+**Retest:** PASS – The project compiled successfully
+using C++20 with no compilation errors.
+
+The C4244 warning remains and will be addressed during
+the deck generation improvement.
+
+![Successful compilation](evidence/TC-001-retest-success.png)
 
 ---
 
@@ -36,8 +47,10 @@ cl /std:c++14 /EHsc flux_cards.cpp /Fo"$env:TEMP\FluxBaseline.obj" /Fe"$env:TEMP
 **Result:** PASS
 
 The original prototype compiled successfully using C++14.
-This established a working baseline but did not resolve
-the C++20 compatibility issue.
+This established a working baseline without modifying
+the original source code.
+
+![Successful C++14 compilation](evidence/TC-002-build-success.png)
 
 ---
 
@@ -54,9 +67,11 @@ displays cards and a round winner.
 
 **Result:** PASS
 
-The program displayed five cards before shuffling, five
-cards after shuffling and announced the computer as
-the winner.
+The initial test displayed five cards before shuffling,
+five cards after shuffling and announced the computer
+as the winner.
+
+![Original prototype output](evidence/TC-003-prototype-output.png)
 
 ---
 
@@ -64,7 +79,8 @@ the winner.
 
 **Test:** Check whether the generated cards are unique.
 
-**Method:** Manual inspection of the output from Test 03.
+**Method:** Manual inspection of the initial output
+from Test 03.
 
 **Result:** FAIL
 

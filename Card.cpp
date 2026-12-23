@@ -1,10 +1,11 @@
-
 #include "Card.h"
+
+using namespace std;
 
 /**
  * @brief Creates a card with its letter, planet and charge.
  */
-Card::Card(char cardValue, std::string cardSuit, bool cardCharge)
+Card::Card(char cardValue, string cardSuit, bool cardCharge)
 {
     value = cardValue;
     suit = cardSuit;
@@ -24,7 +25,7 @@ char Card::getValue() const
  * @brief Gets the planet of the card.
  * @return The planet's name.
  */
-std::string Card::getSuit() const
+string Card::getSuit() const
 {
     return suit;
 }
