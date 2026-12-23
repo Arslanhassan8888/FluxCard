@@ -99,23 +99,40 @@ int get_card_value(char the_card_value)
 
     return int_value;
 }
-
+/**
+ * @brief Creates a complete deck of 50 unique Flux Deck cards.
+ * @param flux_deck Reference to the deck of card pointers.
+ * @pre The deck must be empty.
+ */
 void create_deck(vector<Card*>& flux_deck)
 {
-    bool charge;
-    string suit;
-    char value;
+    // Define the available card attributes.
+    char values[5] = { 'A', 'B', 'C', 'D', 'E' };
 
-    for (int i = 0; i < 50; i++)
+    string suits[5] = {
+        "Mercury", "Venus", "Mars", "Jupiter", "Saturn"
+    };
+
+    bool charges[2] = { true, false };
+
+    // Generate every possible combination of card attributes.
+    for (int suitIndex = 0; suitIndex < 5; suitIndex++)
     {
-        value = get_value();
-        suit = get_suit();
-        charge = get_charge(i);
+        for (int valueIndex = 0; valueIndex < 5; valueIndex++)
+        {
+            for (int chargeIndex = 0; chargeIndex < 2; chargeIndex++)
+            {
+                // Allocate a new Card object on the heap.
+                Card* theCard = new Card(
+                    values[valueIndex],
+                    suits[suitIndex],
+                    charges[chargeIndex]
+                );
 
-        // Put a new Card object on the heap and assign it to a pointer.
-        Card* theCard = new Card{ value, suit, charge };
-
-        flux_deck.push_back(theCard);
+                // Add the card pointer to the deck.
+                flux_deck.push_back(theCard);
+            }
+        }
     }
 }
 
