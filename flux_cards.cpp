@@ -6,7 +6,7 @@
 using namespace std;
 
 void test_shuffle(const Deck& flux_deck);
-void play_game(const Deck& flux_deck);
+void play_game(Deck& flux_deck);
 int get_card_value(char card_value);
 
 int main()
@@ -27,6 +27,9 @@ int main()
 
     // Play a single round.
     play_game(flux_deck);
+    // Display the number of cards remaining after the round.
+    cout << endl;
+    cout << "Remaining cards: " << flux_deck.getSize() << endl;
 
     return 0;
 }
@@ -35,7 +38,7 @@ int main()
  * @brief Plays a single round between the computer and human player.
  * @param flux_deck Reference to the deck.
  */
-void play_game(const Deck& flux_deck)
+void play_game(Deck& flux_deck)
 {
     // Check that enough cards are available.
     if (flux_deck.getSize() < 2)
@@ -44,14 +47,20 @@ void play_game(const Deck& flux_deck)
         return;
     }
 
-    // Select a card for each player.
-    Card* computer_card = flux_deck.getCard(0);
-    Card* human_card = flux_deck.getCard(1);
+    // Draw one card for each player.
+    Card* computer_card = flux_deck.drawCard();
+    Card* human_card = flux_deck.drawCard();
 
     // Convert card letters into numerical values.
     int computer_value = get_card_value(computer_card->getValue());
     int human_value = get_card_value(human_card->getValue());
 
+    // Check for invalid card values.
+    if (computer_value == 0 || human_value == 0)
+    {
+        cout << "Invalid card value." << endl;
+        return;
+    }
     // Compare the card values to determine the winner.
     if (computer_value > human_value)
     {
@@ -67,9 +76,15 @@ void play_game(const Deck& flux_deck)
     }
 }
 
+/**
+ * @brief Converts a card letter into a numerical value.
+ * @param the_card_value The letter of the card.
+ * @return A value from 1 to 5, or 0 if the letter is invalid.
+ */
 int get_card_value(char the_card_value)
 {
-    int int_value;
+    // Initialise to zero to represent an invalid card letter.
+    int int_value = 0;
 
     switch (the_card_value)
     {
