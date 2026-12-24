@@ -224,10 +224,12 @@ int computer_value = get_card_value(computer_card->getValue());
 int human_value = get_card_value(human_card->getValue());
 ```
 
-The original card allocation statement was retained because it correctly invokes the Card constructor. Existing comments were updated, and Doxygen documentation was added to improve readability and maintainability.
+The original card allocation statement was retained because it correctly invokes the Card constructor. Existing comments were updated, and Doxygen documentation was 
+added to improve readability and maintainability.
 
 ### Evaluation
-The Card class was successfully integrated while preserving the original gameplay behaviour. The improved implementation provides controlled access to card attributes without changing the existing vector of card pointers.
+The Card class was successfully integrated while preserving the original gameplay behaviour. The improved implementation provides controlled access to card attributes
+without changing the existing vector of card pointers.
 Compilation and runtime verification were successful. However, duplicate card generation, missing memory deallocation and the C4244 warning remain outstanding.
 
 See Tests 05 and 06 in [Testing Documentation](../testing/testing.md).
@@ -254,7 +256,8 @@ Use nested loops to generate every combination of letter, planet and charge exac
 
 **Justification:**
 
-This approach guarantees 50 unique cards without requiring duplicate checking or repeated random generation. Randomisation is performed separately through the shuffling algorithm.
+This approach guarantees 50 unique cards without requiring duplicate checking or repeated random generation. Randomisation is performed separately through 
+the shuffling algorithm.
 
 ### ADR-005 – Deck Management
 
@@ -264,7 +267,8 @@ Introduce a separate Deck class using Deck.h and Deck.cpp.
 
 **Justification:**
 
-Separating deck management from gameplay improves encapsulation, modularity, maintainability and reusability. It also establishes a foundation for player hands and card recycling.
+Separating deck management from gameplay improves encapsulation, modularity, maintainability and reusability. It also establishes a foundation for player hands
+and card recycling.
 
 ### ADR-006 – Memory Ownership
 
@@ -274,14 +278,16 @@ Use two vectors of card pointers to separate owned cards from available cards.
 
 **Justification:**
 
-This approach allows cards to move between different collections without copying objects or transferring memory ownership. The Deck class remains responsible for memory deallocation through its destructor. Copying the Deck object was disabled to prevent duplicate memory deallocation.
+This approach allows cards to move between different collections without copying objects or transferring memory ownership. The Deck class remains responsible 
+for memory deallocation through its destructor. Copying the Deck object was disabled to prevent duplicate memory deallocation.
 
 ### Implementation
 
 The Deck class was introduced through Deck.h and Deck.cpp, transferring card generation and shuffling responsibilities from the main source file.
 Nested loops were implemented within the constructor to generate 50 unique cards. A destructor was introduced to release dynamically allocated Card objects.
 The getSize(), getCard() and drawCard() methods provide controlled access to the deck and support card removal without deleting the underlying objects.
-Obsolete random generation functions were removed, numerical card values were initialised and validation was introduced. Doxygen documentation and explanatory comments were added.
+Obsolete random generation functions were removed, numerical card values were initialised and validation was introduced. Doxygen documentation and explanatory 
+comments were added.
 
 ### Evaluation
 
