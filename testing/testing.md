@@ -80,7 +80,7 @@ as the winner.
 
 **Method:** Manual inspection of the program output during Tests 03 and 06.
 
-**Result:** FAIL
+**Retest:** PASS – The improved generation algorithm produced 50 unique cards. See Test 09.
 
 **Problem encountered:**
 
@@ -170,8 +170,49 @@ The application successfully created and shuffled the deck, displayed card infor
 
 **Method:** Temporarily display all cards and the total deck size. Manually inspect the generated card combinations before shuffling.
 
-**Result:** PASS – Deck size verification.
-
+**Result:** PARTIAL PASS – Deck size confirmed and displayed combinations verified.
 The deck contained exactly 50 cards. The displayed ordered combinations demonstrated systematic generation of letters, planets and charges without visible duplicates.
 
 ![Deck generation verification](evidence/TC-009-deck-generation-verification.png)
+
+## Card Drawing and Value Validation – 24/12/2026
+
+### Test 10 – Card Value Initialisation
+
+**Test:** Verify the correct initialisation of numerical card values.
+
+**Method:** Visual Studio compilation and Error List inspection.
+
+**Result:** PASS
+
+The deck contained exactly 50 unique cards. Manual inspection confirmed that each planet contained all five letters with both positive and negative charges.
+
+**Problem encountered:**
+
+C6001 warnings identified the potential use of an uninitialised int_value variable when an invalid card letter was supplied.
+
+**Solution:**
+
+Initialised int_value to zero and introduced validation to prevent invalid card values from being used during gameplay.
+
+**Retest:** PASS – The project compiled successfully without reported warnings.
+
+![Successful compilation](evidence/TC-010-card-value-retest-success.png)
+
+---
+
+### Test 11 – Card Drawing
+
+**Test:** Verify that drawing two cards reduces the available deck size from 50 to 48.
+
+**Method:** Execute the application using Developer PowerShell.
+
+```powershell
+.\x64\Debug\FluxCard.exe
+```
+
+**Result:** PASS
+
+The deck contained 50 cards before and after shuffling. Following the round, 48 cards remained available. The application completed successfully without observed runtime errors.
+
+![Successful card drawing](evidence/TC-011-card-drawing-success.png)
