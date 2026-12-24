@@ -10,6 +10,7 @@ void test_shuffle(const Deck& flux_deck);
 void play_game(Deck& flux_deck);
 int get_card_value(char card_value);
 void deal_cards(Deck& flux_deck, Player& human, Player& computer);
+void display_hand(const Player& player);
 
 int main()
 {
@@ -25,6 +26,9 @@ int main()
 
     // Deal five cards to each player.
     deal_cards(flux_deck, human, computer);
+
+	// Display the hands of both players.
+    display_hand(human);
 
     // Display the number of cards held by each player.
     cout << human.getName() << " cards: "
@@ -157,5 +161,32 @@ void deal_cards(Deck& flux_deck, Player& human, Player& computer)
     {
         human.addCard(flux_deck.drawCard());
         computer.addCard(flux_deck.drawCard());
+    }
+}
+/**
+ * @brief Displays the cards held by a player.
+ * @param player Constant reference to the player.
+ */
+void display_hand(const Player& player)
+{   
+	//Display the player's name and hand size.
+    cout << endl;
+    cout << player.getName() << "'s hand:" << endl;
+
+    for (int i = 0; i < player.getHandSize(); i++)
+    {   
+		// Retrieve the card at the current index.
+        Card* card = player.getCard(i);
+
+		// Display the card number, letter, planet and charge.
+        cout << i + 1 << ". "
+            << card->getValue()
+            << " of "
+            << card->getSuit()
+            << " ("
+            << (card->getCharge() ? "Positive" : "Negative")
+            << ")" << endl;
+
+
     }
 }
