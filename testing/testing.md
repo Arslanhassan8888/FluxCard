@@ -26,8 +26,7 @@ std::random_device and std::mt19937.
 **Retest:** PASS – The project compiled successfully
 using C++20 with no compilation errors.
 
-The C4244 warning remains and will be addressed during
-the deck generation improvement.
+The C4244 warning was subsequently resolved by removing the obsolete random seed initialisation during the deck generation improvement. See Test 07.
 
 ![Successful compilation](evidence/TC-001-retest-success.png)
 
@@ -91,9 +90,13 @@ Two identical cards (A of Venus with a positive charge) appeared in the shuffled
 
 ![Duplicate card generation](evidence/TC-006-card-integration-runtime.png)
 
-**Solution:** Pending.
+**Solution:**
 
-**Retest:** Pending.
+Replaced random card generation with nested loops to generate every combination of letter, planet and charge exactly once.
+
+**Retest:**
+
+The deck now contains 50 cards, and the displayed combinations show systematic generation without visible duplicates. See Test 09.
 
 ## Card Class Integration – 23/12/2026
 
@@ -130,3 +133,45 @@ The application displayed cards before and after shuffling and correctly announc
 **Evidence:**
 
 ![Card class runtime verification](evidence/TC-006-card-integration-runtime.png)
+
+## Deck Generation and Integration – 23/12/2026
+
+### Test 07 – Deck Class Compilation
+
+**Test:** Verify that the Deck class compiles successfully and the original C4244 warning is resolved.
+
+**Method:** Visual Studio – Ctrl + Shift + B.
+
+**Result:** PASS
+
+The project compiled successfully without reported errors or warnings. Removing the obsolete random seed initialisation resolved the C4244 warning.
+
+![Successful Deck compilation](evidence/TC-007-deck-build-success.png)
+
+---
+
+### Test 08 – Deck Class Integration
+
+**Test:** Verify that the existing gameplay functionality works after transferring deck management into the Deck class.
+
+**Method:** Execute the application using Developer PowerShell.
+
+**Result:** PASS
+
+The application successfully created and shuffled the deck, displayed card information and announced the correct winner according to the existing comparison logic.
+
+![Deck integration output](evidence/TC-008-deck-integration-runtime.png)
+
+---
+
+### Test 09 – Deck Generation Verification
+
+**Test:** Verify that the improved generation algorithm creates a complete deck of 50 cards without duplicate combinations.
+
+**Method:** Temporarily display all cards and the total deck size. Manually inspect the generated card combinations before shuffling.
+
+**Result:** PASS – Deck size verification.
+
+The deck contained exactly 50 cards. The displayed ordered combinations demonstrated systematic generation of letters, planets and charges without visible duplicates.
+
+![Deck generation verification](evidence/TC-009-deck-generation-verification.png)
