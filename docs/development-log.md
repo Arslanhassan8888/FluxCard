@@ -12,8 +12,7 @@ A modular development approach will be followed to support maintainability, reus
 
 ### Problem Analysis
 
-The original prototype represents cards using a struct with publicly accessible attributes for the card value, suit and charge.
-Although this provides a simple representation, it allows unrestricted modification of card attributes and offers limited encapsulation.
+The original prototype represents cards using a struct with publicly accessible attributes. Although simple, this approach allows unrestricted modification of card information and provides limited encapsulation.
 
 ### ADR-001 – Card Representation
 
@@ -22,21 +21,17 @@ Although this provides a simple representation, it allows unrestricted modificat
 - Retain the original struct.
 - Introduce a class with private attributes and public methods.
 
-**Decision:**
+**Decision:** Introduce a Card class with private attributes, a constructor and public getter methods.
 
-Introduce a Card class with private attributes, a constructor and public getter methods.
-
-**Justification:**
-
-This approach provides controlled access to card information and supports encapsulation, maintainability and future extension.
-Although a struct can also support encapsulation in C++, the class was selected to establish a consistent object-oriented structure.
+**Justification:** Although a struct can also support encapsulation in C++, a class was selected to establish a consistent object-oriented structure and provide controlled access to card information.
 
 ### Implementation
 
 **Before:**
 
 ```cpp
-struct Card {
+struct Card
+{
     char value;
     string suit;
     bool charge;
@@ -62,22 +57,17 @@ public:
 };
 ```
 
-The Card class was introduced using Card.h and Card.cpp, separating the class declaration from its implementation.
+The Card class was introduced using Card.h and Card.cpp to separate declaration from implementation.
+The constructor initialises card attributes, while constant getter methods provide controlled read access.
+Doxygen documentation was added to describe the class and its methods.
 
-A constructor was implemented to initialise the card attributes:
+### Evaluation
 
-```cpp
-Card::Card(char cardValue, std::string cardSuit, bool cardCharge)
-{
-    value = cardValue;
-    suit = cardSuit;
-    charge = cardCharge;
-}
-```
+The class improves encapsulation, reusability and separation of responsibilities while preserving the original card attributes.
+However, it introduces additional methods and source files compared with the simpler struct implementation. It also does not currently validate the attributes supplied to the constructor.
+The Card class was subsequently integrated and verified during Tests 05 and 06.
 
-Getter methods provide access to card information without exposing the private attributes directly.
-The const keyword prevents getter methods from modifying the object's ordinary data members.
-Doxygen documentation comments were added to explain the class and its methods.
+See [Testing Documentation](../testing/testing.md).
 
 ### Evaluation
 
@@ -121,9 +111,9 @@ The original executable was then executed to observe its functionality.
 
 ### Evaluation
 
-The prototype successfully compiled and executed using C++14.
-The baseline testing identified compatibility and functional limitations, including duplicate card generation.
-These findings establish the starting point for subsequent improvements.
+Baseline testing confirmed that the prototype provided basic functionality but contained compatibility, memory management and gameplay limitations.
+Although C++14 allowed the original application to execute, it did not resolve its compatibility with modern C++.
+Preserving the original implementation supports meaningful comparisons and provides a starting point for evaluating incremental improvements.
 
 See [Baseline Testing](../testing/testing.md).
 
@@ -166,10 +156,6 @@ void shuffle_cards(vector<Card*>& flux_deck)
 **After:**
 
 ```cpp
-/**
- * @brief Randomises the order of cards in the deck.
- * @param flux_deck Reference to the deck of card pointers.
- */
 void shuffle_cards(vector<Card*>& flux_deck)
 {
     // Initialise a random number generator.
@@ -188,22 +174,25 @@ The original function name and parameters were retained to avoid unnecessary cha
 
 ### Evaluation
 
-The improved implementation resolves the C++20 compatibility issue while preserving the original pointer-based approach.
-Compilation was successful. Runtime verification remains pending.
-The C4244 warning will be addressed during the deck generation improvement to avoid unnecessary refactoring.
-See Test 01 in [Testing Documentation](../testing/testing.md).
+The improved implementation resolves the C++20 compatibility issue and preserves the original pointer-based design.
+Reusing the standard library reduces implementation complexity, although initialising a random number generator whenever the function is called introduces some additional processing.
+No performance measurements were undertaken.
+Successful compilation was confirmed, and runtime functionality was subsequently verified during Card class integration.
+The remaining C4244 warning was resolved during the deck generation improvement.
+
+See Tests 01, 06 and 07 in [Testing Documentation](../testing/testing.md).
 
 ## 5. Card Class Integration – 23/12/2026
 
 ### Problem Analysis
-The Card class had previously been implemented, but the main application continued to use the original Card struct. This resulted in conflicting Card definitions and prevented the application from benefiting from encapsulation.
-The original implementation accessed card attributes directly, whereas the new class requires access through public getter methods.
+The main application continued to use the original Card struct after the separate Card class was introduced.
+Integrating the class required replacing the original definition and accessing private attributes through public getter methods.
 
 ### ADR-003 – Card Class Integration
 
-**Decision:** Replace the original Card struct with the existing Card class and access card attributes through public getter methods.
+**Decision:** Replace the original Card struct with the Card class while retaining the existing pointer-based implementation.
 
-**Justification:** This approach supports encapsulation, maintainability and separation of responsibilities while preserving the original pointer-based implementation. Retaining the existing function names, parameters and gameplay logic reduces unnecessary changes.
+**Justification:** This improves encapsulation and separation of responsibilities without introducing unnecessary changes to the existing vector structure, function signatures or gameplay logic.
 
 ### Implementation
 
@@ -228,9 +217,9 @@ The original card allocation statement was retained because it correctly invokes
 added to improve readability and maintainability.
 
 ### Evaluation
-The Card class was successfully integrated while preserving the original gameplay behaviour. The improved implementation provides controlled access to card attributes
-without changing the existing vector of card pointers.
-Compilation and runtime verification were successful. However, duplicate card generation, missing memory deallocation and the C4244 warning remain outstanding.
+The Card class provides controlled access to attributes while preserving the original pointer-based design and gameplay behaviour.
+Although getter methods introduce additional function calls, they provide a clearer interface and reduce direct dependency on internal attributes.
+Compilation and runtime verification were successful. Duplicate card generation, memory deallocation and the C4244 warning remained outstanding at this stage.
 
 See Tests 05 and 06 in [Testing Documentation](../testing/testing.md).
 
@@ -272,6 +261,12 @@ and card recycling.
 
 ### ADR-006 – Memory Ownership
 
+**Alternatives considered:**
+
+- Retain a single vector of raw pointers.
+- Separate owned and available cards into two vectors.
+- Use smart pointers for automatic memory management.
+
 **Decision:**
 
 Use two vectors of card pointers to separate owned cards from available cards.
@@ -289,10 +284,156 @@ The getSize(), getCard() and drawCard() methods provide controlled access to the
 Obsolete random generation functions were removed, numerical card values were initialised and validation was introduced. Doxygen documentation and explanatory 
 comments were added.
 
+**Before – random generation:**
+
+```cpp
+value = get_value();
+suit = get_suit();
+charge = get_charge(i);
+```
+
+**After – systematic generation:**
+
+```cpp
+for (int suitIndex = 0; suitIndex < 5; suitIndex++)
+{
+    for (int valueIndex = 0; valueIndex < 5; valueIndex++)
+    {
+        for (int chargeIndex = 0; chargeIndex < 2; chargeIndex++)
+        {
+            Card* theCard = new Card(
+                values[valueIndex],
+                suits[suitIndex],
+                charges[chargeIndex]
+            );
+
+            ownedCards.push_back(theCard);
+            cards.push_back(theCard);
+        }
+    }
+}
+```
+
+The ownedCards vector maintains ownership of all dynamically allocated Card objects, while the cards vector represents the available deck.
+The drawCard() method removes and returns a card pointer without deleting the underlying object.
+
+```cpp
+Card* card = cards.back();
+cards.pop_back();
+return card;
+```
+
+The destructor releases every Card object through the ownership collection.
+
+```cpp
+for (Card* card : ownedCards)
+{
+    delete card;
+}
+```
+
+Obsolete random generation functions were removed. Numerical card values were initialised, and validation was introduced for invalid card indexes, empty deck conditions and invalid numerical values.
+
 ### Evaluation
 
-The improved implementation provides modular deck management, unique card generation and controlled memory ownership. The C4244 and C6001 issues were addressed.
-Manual testing confirmed the generation of 50 unique cards and successful card drawing.
-Empty-deck boundary testing and comprehensive memory deallocation verification remain deferred until further gameplay functionality is implemented.
+Systematic generation resolves duplicate card creation, while the Deck class improves modularity and controlled access to card collections.
+Separating ownership from availability prevents drawn cards from being lost to memory management. However, maintaining two vectors introduces additional pointer storage and requires consistent management of card availability.
+Smart pointers could provide stronger automatic memory management, whereas the selected raw-pointer approach demonstrates explicit control over allocation and deallocation.
+Manual testing confirmed the generation of 50 unique cards and successful card drawing. The C4244 and C6001 issues were addressed.
+Comprehensive memory deallocation verification and empty-deck boundary testing remain pending.
 
-See Tests 07–11 in [Testing Documentation](../testing/testing.md).
+See Tests 04 and 07–11 in [Testing Documentation](../testing/testing.md)
+
+## 7. Player and Hand Management – 24/12/2026
+
+### Problem Analysis
+
+The original prototype compares two cards selected directly from the deck without maintaining individual player hands.
+It does not support human card selection, input validation, played card removal or replacement cards.
+A dedicated player representation and improved gameplay organisation are therefore required.
+
+### ADR-007 – Player Representation
+
+**Alternatives considered:**
+
+- Manage player attributes and hands through separate variables and functions.
+- Introduce a reusable Player class.
+
+**Decision:**
+
+Introduce a Player class using Player.h and Player.cpp, containing private name, score and hand attributes.
+
+**Justification:**
+
+Using the same class for both players avoids code duplication and improves encapsulation, maintainability and reusability.
+The vector of Card pointers allows cards to be transferred between collections without copying the underlying objects.
+
+### ADR-008 – Card Selection and Input Validation
+
+**Alternatives considered:**
+
+- Read numerical input directly using cin.
+- Read complete input using getline() and compare it against valid card numbers.
+
+**Decision:**
+
+Use getline() to retrieve and validate the player's selection.
+
+**Justification:**
+
+This approach avoids numerical conversion failures and allows invalid input to be rejected without modifying the player's hand.
+Using the current hand size instead of a fixed number also makes the selection function reusable.
+
+### ADR-009 – Single-Round Gameplay and Reusability
+
+**Decision:**
+
+Transfer single-round gameplay responsibilities into play_game() and introduce a reusable display_card() function.
+
+**Justification:**
+
+Separating gameplay operations from main() improves readability and prepares the application for a dedicated game-management module.
+Centralising card display reduces repeated code and maintains consistent card presentation.
+
+### Implementation
+
+The Player class was introduced to manage player information, scores and hands.
+The deal_cards() function distributes five cards to each player, while display_hand() presents the human player's available cards.
+
+The original gameplay was adapted to select cards from player hands rather than drawing them directly from the deck.
+
+**Before:**
+
+```cpp
+Card* computer_card = flux_deck.drawCard();
+Card* human_card = flux_deck.drawCard();
+```
+
+**After:**
+
+```cpp
+Card* human_card = human.playCard(selectedIndex);
+Card* computer_card = computer.playCard(0);
+```
+
+The playCard() method retrieves the selected card pointer and removes it from the player's hand without deleting the underlying object.
+
+```cpp
+Card* selectedCard = hand[index];
+hand.erase(hand.begin() + index);
+return selectedCard;
+```
+
+The Deck class remains responsible for memory ownership, while the Player class stores non-owning card pointers.
+Human card selection, input validation and replacement card functionality were integrated into play_game(), which receives the Deck and Player objects by reference.
+The computer temporarily selects its first available card, while the original letter comparison remains in use.
+Doxygen documentation and explanatory comments were added.
+
+### Evaluation
+
+The Player class improves modularity and reusability by separating player and hand management from gameplay.
+Vectors provide flexible card storage, while pointers allow card transfers without object copying.
+However, vector::erase() shifts subsequent elements, and memory ownership must remain with the Deck.
+Testing confirmed successful card selection, removal and replacement. Complete game rules, scoring and tactical decisions remain pending.
+
+See Tests 12–16 in [Testing Documentation](../testing/testing.md).
