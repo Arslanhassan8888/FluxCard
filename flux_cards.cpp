@@ -1,35 +1,41 @@
 // flux_cards.cpp : Contains the main function and game functionality.
 
 #include <iostream>
-#include "Deck.h" // Required for the Deck class.
+#include "Deck.h"   // Required for the Deck class.
+#include "Player.h" // Required for the Player class.
 
 using namespace std;
 
 void test_shuffle(const Deck& flux_deck);
 void play_game(Deck& flux_deck);
 int get_card_value(char card_value);
+void deal_cards(Deck& flux_deck, Player& human, Player& computer);
 
 int main()
 {
     // Create a complete deck of 50 unique cards.
     Deck flux_deck;
 
-    // Display the first five cards before shuffling.
-    cout << "Before Shuffle" << endl;
-    test_shuffle(flux_deck);
+    // Create the human and computer players.
+    Player human("Human");
+    Player computer("Computer");
 
-    // Shuffle the deck.
+    // Randomise the deck before dealing cards.
     flux_deck.shuffleCards();
 
-    // Display the first five cards after shuffling.
-    cout << "After Shuffle" << endl;
-    test_shuffle(flux_deck);
+    // Deal five cards to each player.
+    deal_cards(flux_deck, human, computer);
 
-    // Play a single round.
-    play_game(flux_deck);
-    // Display the number of cards remaining after the round.
-    cout << endl;
-    cout << "Remaining cards: " << flux_deck.getSize() << endl;
+    // Display the number of cards held by each player.
+    cout << human.getName() << " cards: "
+        << human.getHandSize() << endl;
+
+    cout << computer.getName() << " cards: "
+        << computer.getHandSize() << endl;
+
+    // Display the number of cards remaining in the deck.
+    cout << "Remaining cards: "
+        << flux_deck.getSize() << endl;
 
     return 0;
 }
@@ -61,6 +67,7 @@ void play_game(Deck& flux_deck)
         cout << "Invalid card value." << endl;
         return;
     }
+
     // Compare the card values to determine the winner.
     if (computer_value > human_value)
     {
@@ -126,5 +133,29 @@ void test_shuffle(const Deck& flux_deck)
             << " of " << currentCard->getSuit()
             << " with a " << currentCard->getCharge()
             << " charge" << endl;
+    }
+}
+
+/**
+ * @brief Deals five cards to each player.
+ * @param flux_deck Reference to the deck.
+ * @param human Reference to the human player.
+ * @param computer Reference to the computer player.
+ * @pre Both players must have empty hands.
+ */
+void deal_cards(Deck& flux_deck, Player& human, Player& computer)
+{
+    // Check that enough cards are available for both players.
+    if (flux_deck.getSize() < 10)
+    {
+        cout << "Not enough cards to deal." << endl;
+        return;
+    }
+
+    // Deal five cards to each player alternately.
+    for (int i = 0; i < 5; i++)
+    {
+        human.addCard(flux_deck.drawCard());
+        computer.addCard(flux_deck.drawCard());
     }
 }
