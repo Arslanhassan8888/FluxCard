@@ -32,7 +32,10 @@ Deck::Deck()
                     charges[chargeIndex]
                 );
 
-                // Store the card pointer in the deck.
+                // Register the card for memory management.
+                ownedCards.push_back(theCard);
+
+                // Add the card to the available deck.
                 cards.push_back(theCard);
             }
         }
@@ -40,17 +43,18 @@ Deck::Deck()
 }
 
 /**
- * @brief Releases the dynamically allocated Card objects.
+ * @brief Releases all dynamically allocated Card objects owned by the deck.
  */
 Deck::~Deck()
 {
-    // Release the memory allocated to each Card object.
-    for (int i = 0; i < getSize(); i++)
+    // Release every Card object owned by the deck.
+    for (Card* card : ownedCards)
     {
-        delete cards[i];
+        delete card;
     }
 
-    // Remove the pointers from the vector.
+    // Remove stored pointers from both vectors.
+    ownedCards.clear();
     cards.clear();
 }
 

@@ -1,5 +1,5 @@
 #pragma once
-#pragma once
+
 
 #include <vector>
 #include "Card.h"
@@ -10,7 +10,10 @@
 class Deck
 {
 private:
-    // Stores pointers to the available Card objects.
+    // Stores pointers to all Card objects owned by the deck.
+    std::vector<Card*> ownedCards;
+
+    // Stores pointers to cards currently available for drawing.
     std::vector<Card*> cards;
 
 public:
