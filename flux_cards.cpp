@@ -9,14 +9,15 @@
 using namespace std;
 
 void test_shuffle(const Deck& flux_deck);
-void play_game(Deck& flux_deck);
+void play_game(Deck& flux_deck, Player& human, Player& computer);
 int get_card_value(char card_value);
 void deal_cards(Deck& flux_deck, Player& human, Player& computer);
 void display_hand(const Player& player);
 int select_card(const Player& player);
+void display_card(const Card& card);
 
 int main()
-{
+{   
     // Create a complete deck of 50 unique cards.
     Deck flux_deck;
 
@@ -24,82 +25,124 @@ int main()
     Player human("Human");
     Player computer("Computer");
 
-    // Randomise the deck before dealing cards.
+    // Shuffle the deck before dealing.
     flux_deck.shuffleCards();
 
     // Deal five cards to each player.
     deal_cards(flux_deck, human, computer);
 
-    // Display the human player's name.
-    display_hand(human);
+    // Display the initial hand sizes and remaining deck size.
+    cout << human.getName() << " cards: "
+        << human.getHandSize() << endl;
 
-    // Display the number of cards held by each player.
-    cout << human.getName() << " cards: " << human.getHandSize() << endl;
+    cout << computer.getName() << " cards: "
+        << computer.getHandSize() << endl;
 
-    cout << computer.getName() << " cards: " << computer.getHandSize() << endl;
+    cout << "Remaining cards: "
+        << flux_deck.getSize() << endl;
 
-    cout << "Remaining cards: " << flux_deck.getSize() << endl;
-
-    // Ask the human player to select a card.
-    int selectedIndex = select_card(human);
-    // End the application if no valid selection is available.
-    if (selectedIndex == -1)
-    {
-        return 0;
-    }
-    // Remove and retrieve the selected card.
-    Card* selectedCard = human.playCard(selectedIndex);
-    // Display the selected card.
-    cout << endl;
-    cout << "You played: "<< selectedCard->getValue()<< " of "<< selectedCard->getSuit()
-        << " ("<< (selectedCard->getCharge() ? "Positive" : "Negative")<< ")" << endl;
-
-    cout << "Remaining human cards: " << human.getHandSize() << endl;
+    // Execute a single round.
+    play_game(flux_deck, human, computer);
 
     return 0;
 }
 
 /**
- * @brief Plays a single round between the computer and human player.
+ * @brief Manages a single round between the human and computer.
  * @param flux_deck Reference to the deck.
+ * @param human Reference to the human player.
+ * @param computer Reference to the computer player.
  */
-void play_game(Deck& flux_deck)
-{
-    // Check that enough cards are available.
-    if (flux_deck.getSize() < 2)
+void play_game(Deck& flux_deck, Player& human, Player& computer)
+{ 
+    // Check whether both players have available cards.
+    if (human.getHandSize() == 0 || computer.getHandSize() == 0)
     {
         cout << "Not enough cards to play a round." << endl;
         return;
     }
 
-    // Draw one card for each player.
-    Card* computer_card = flux_deck.drawCard();
-    Card* human_card = flux_deck.drawCard();
+    if (flux_deck.getSize() < 2)
+    {
+        cout << "Not enough replacement cards." << endl;
+        return;
+    }
+
+    // Display the human player's hand.
+    display_hand(human);
+
+    // Request a valid card selection.
+    int selectedIndex = select_card(human);
+
+    if (selectedIndex == -1)
+    {
+        return;
+    }
+
+    // Remove the selected card from each player's hand.
+    Card* human_card = human.playCard(selectedIndex);
+    // Temporarily select the computer's first available card.
+    Card* computer_card = computer.playCard(0);
+
+    // Display both played cards.
+    cout << endl;
+
+    cout << "Human played: ";
+    display_card(*human_card);
+
+    cout << "Computer played: ";
+    display_card(*computer_card);
 
     // Convert card letters into numerical values.
     int computer_value = get_card_value(computer_card->getValue());
     int human_value = get_card_value(human_card->getValue());
 
-    // Check for invalid card values.
+    // Determine the winner using the original letter comparison.
     if (computer_value == 0 || human_value == 0)
     {
         cout << "Invalid card value." << endl;
-        return;
     }
-
-    // Compare the card values to determine the winner.
-    if (computer_value > human_value)
+    else if (computer_value > human_value)
     {
-        cout << "Computer wins!";
+        cout << "Computer wins!" << endl;
     }
     else if (human_value > computer_value)
     {
-        cout << "Human wins!";
+        cout << "Human wins!" << endl;
     }
     else
     {
-        cout << "A draw!";
+        cout << "A draw!" << endl;
     }
+
+    // Display both hand sizes after playing.
+    cout << endl;
+
+    cout << "Human cards after playing: "
+        << human.getHandSize() << endl;
+
+    cout << "Computer cards after playing: "
+        << computer.getHandSize() << endl;
+
+    // Draw one replacement card for each player.
+    human.addCard(flux_deck.drawCard());
+    computer.addCard(flux_deck.drawCard());
+
+    // Display the updated hand sizes and remaining deck size.
+    cout << endl;
+    cout << "Replacement cards dealt." << endl;
+
+    cout << "Human cards: "
+        << human.getHandSize() << endl;
+
+    cout << "Computer cards: "
+        << computer.getHandSize() << endl;
+
+    cout << "Remaining cards: "
+        << flux_deck.getSize() << endl;
+
+    // Display the human player's updated hand.
+    display_hand(human);
 }
 
 /**
@@ -176,26 +219,24 @@ void deal_cards(Deck& flux_deck, Player& human, Player& computer)
         computer.addCard(flux_deck.drawCard());
     }
 }
+
 /**
- * @brief Displays the cards held by a player.
+ * @brief Displays all cards held by a player.
  * @param player Constant reference to the player.
  */
 void display_hand(const Player& player)
-{   
-	//Display the player's name and hand size.
+{
     cout << endl;
     cout << player.getName() << "'s hand:" << endl;
 
+    // Iterate through the player's available cards.
     for (int i = 0; i < player.getHandSize(); i++)
-    {   
-		// Retrieve the card at the current index.
+    {
         Card* card = player.getCard(i);
 
-		// Display the card number, letter, planet and charge.
-        cout << i + 1 << ". " << card->getValue()  << " of " << card->getSuit()
-            << " (" << (card->getCharge() ? "Positive" : "Negative") << ")" << endl;
-
-
+        // Display the card number and attributes.
+        cout << i + 1 << ". ";
+        display_card(*card);
     }
 }
 
@@ -236,4 +277,14 @@ int select_card(const Player& player)
 		cout << "Invalid selection. Please try again." << endl;
     }
         
+}
+
+/**
+ * @brief Displays the letter, planet and charge of a card.
+ * @param card Constant reference to the card.
+ */
+void display_card(const Card& card)
+{
+    cout << card.getValue()
+        << " of " << card.getSuit()<< " (" << (card.getCharge() ? "Positive" : "Negative") << ")" << endl;
 }
