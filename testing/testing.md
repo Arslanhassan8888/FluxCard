@@ -213,6 +213,35 @@ Initialised int_value to zero and introduced validation to prevent invalid card 
 
 **Result:** PASS
 
-The deck contained 50 cards before and after shuffling. Following the round, 48 cards remained available. The application completed successfully without observed runtime errors.
+The deck contained 50 cards before and after shuffling. Following the round, 48 cards remained available. The application completed successfully without
+observed runtime errors.
 
 ![Successful card drawing](evidence/TC-011-card-drawing-success.png)
+
+## Player and Hand Management - 24/12/2026
+
+## Test 12 - Player Class Complilation
+
+**Test:// Veify that the Player class compiles successfully and is correctly integrated into the existing application.
+
+**Method:** Visual Studio - Ctrl + Shift + B.
+
+**Result:** PASS
+
+The Player class compiled successfully without reported error or warnings.
+
+![Successful Player compilation](evidence/TC-012-player-build-success.png)
+
+---
+
+### Test 13 - Initial Card Dealing
+
+**Test:** Verify that five cards are dealt to each player and removed from the available deck.
+
+**Method:** Executethe application using Visual Studio (Ctrl + F5) and inspect the output.
+
+**Result:** PASS
+
+Both players received five cards, reducing the available deck from 50 to 40 cards. The application completed successfully with exit code 0.
+
+![Successful initial card dealing](evidence/TC-013-initial-card-dealing.png)
