@@ -95,3 +95,24 @@ Card* Deck::getCard(int index) const
 
     return cards[index];
 }
+
+/**
+ * @brief Draws a card from the deck.
+ * @return A card pointer, or nullptr if the deck is empty.
+ */
+Card* Deck::drawCard()
+{
+    // Check whether the deck is empty.
+    if (cards.empty())
+    {
+        return nullptr;
+    }
+
+    // Retrieve the last card.
+    Card* card = cards.back();
+
+    // Remove the card pointer from the available deck.
+    cards.pop_back();
+
+    return card;
+}

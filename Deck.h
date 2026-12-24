@@ -48,4 +48,10 @@ public:
     // Prevent accidental copying of the owning Deck object.
     Deck(const Deck&) = delete;
     Deck& operator=(const Deck&) = delete;
+
+    /**
+    * @brief Draws a card from the deck.
+    * @return A card pointer, or nullptr if the deck is empty.
+    */
+    Card* drawCard();
 };
