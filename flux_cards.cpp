@@ -3,6 +3,8 @@
 #include <iostream>
 #include "Deck.h"   // Required for the Deck class.
 #include "Player.h" // Required for the Player class.
+#include <string> // Required for string operations.
+
 
 using namespace std;
 
@@ -11,6 +13,7 @@ void play_game(Deck& flux_deck);
 int get_card_value(char card_value);
 void deal_cards(Deck& flux_deck, Player& human, Player& computer);
 void display_hand(const Player& player);
+int select_card(const Player& player);
 
 int main()
 {
@@ -27,19 +30,31 @@ int main()
     // Deal five cards to each player.
     deal_cards(flux_deck, human, computer);
 
-	// Display the hands of both players.
+    // Display the human player's name.
     display_hand(human);
 
     // Display the number of cards held by each player.
-    cout << human.getName() << " cards: "
-        << human.getHandSize() << endl;
+    cout << human.getName() << " cards: " << human.getHandSize() << endl;
 
-    cout << computer.getName() << " cards: "
-        << computer.getHandSize() << endl;
+    cout << computer.getName() << " cards: " << computer.getHandSize() << endl;
 
-    // Display the number of cards remaining in the deck.
-    cout << "Remaining cards: "
-        << flux_deck.getSize() << endl;
+    cout << "Remaining cards: " << flux_deck.getSize() << endl;
+
+    // Ask the human player to select a card.
+    int selectedIndex = select_card(human);
+    // End the application if no valid selection is available.
+    if (selectedIndex == -1)
+    {
+        return 0;
+    }
+    // Remove and retrieve the selected card.
+    Card* selectedCard = human.playCard(selectedIndex);
+    // Display the selected card.
+    cout << endl;
+    cout << "You played: "<< selectedCard->getValue()<< " of "<< selectedCard->getSuit()
+        << " ("<< (selectedCard->getCharge() ? "Positive" : "Negative")<< ")" << endl;
+
+    cout << "Remaining human cards: " << human.getHandSize() << endl;
 
     return 0;
 }
@@ -133,10 +148,8 @@ void test_shuffle(const Deck& flux_deck)
     {
         Card* currentCard = flux_deck.getCard(i);
 
-        cout << currentCard->getValue()
-            << " of " << currentCard->getSuit()
-            << " with a " << currentCard->getCharge()
-            << " charge" << endl;
+        cout << currentCard->getValue()<< " of " << currentCard->getSuit()
+            << " with a " << currentCard->getCharge()<< " charge" << endl;
     }
 }
 
@@ -179,14 +192,48 @@ void display_hand(const Player& player)
         Card* card = player.getCard(i);
 
 		// Display the card number, letter, planet and charge.
-        cout << i + 1 << ". "
-            << card->getValue()
-            << " of "
-            << card->getSuit()
-            << " ("
-            << (card->getCharge() ? "Positive" : "Negative")
-            << ")" << endl;
+        cout << i + 1 << ". " << card->getValue()  << " of " << card->getSuit()
+            << " (" << (card->getCharge() ? "Positive" : "Negative") << ")" << endl;
 
 
     }
+}
+
+/**
+ * @brief Allows the player to select a card from their hand.
+ * @param player Constant reference to the player.
+ * @return The selected card index, or -1 if selection is unavailable.
+ */
+
+int select_card(const Player& player)
+{
+    // Check whether the player's hand is empty.
+    if (player.getHandSize() == 0)
+    {
+        return -1; // No cards to select.
+    }
+    string choice;
+
+    // Continue asking until a valid number is entered.
+    while (true)
+    {
+        cout << "Select a card (1-" << player.getHandSize() << "): ";
+
+        // Read the complete input and check for input failure.
+        if (!getline(cin, choice))
+        {
+            return -1; // Input error.
+        }
+
+        // Compare the input against available card numbers.
+        for (int i = 0; i < player.getHandSize(); i++)
+        {
+            if (choice == to_string(i + 1))
+            {
+                return i; // Return the selected card index.
+            }
+        }
+		cout << "Invalid selection. Please try again." << endl;
+    }
+        
 }
