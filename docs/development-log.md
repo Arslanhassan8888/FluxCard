@@ -231,3 +231,62 @@ The Card class was successfully integrated while preserving the original gamepla
 Compilation and runtime verification were successful. However, duplicate card generation, missing memory deallocation and the C4244 warning remain outstanding.
 
 See Tests 05 and 06 in [Testing Documentation](../testing/testing.md).
+
+## 6. Deck Management and Card Drawing – 23–24/12/2026
+
+### Problem Analysis
+
+The original prototype randomly generates card letters and planets while alternating their charges. This approach does not guarantee 50 unique cards.
+Deck management and gameplay are implemented within the same source file, limiting modularity and separation of responsibilities.
+Furthermore, dynamically allocated Card objects are not deallocated, and played cards are not removed from the deck.
+The card value conversion function could also return an uninitialised variable when an invalid letter was supplied.
+
+### ADR-004 – Unique Card Generation
+
+**Alternatives considered:**
+
+- Generate random cards and check for duplicates.
+- Generate every possible combination using nested loops.
+
+**Decision:**
+
+Use nested loops to generate every combination of letter, planet and charge exactly once.
+
+**Justification:**
+
+This approach guarantees 50 unique cards without requiring duplicate checking or repeated random generation. Randomisation is performed separately through the shuffling algorithm.
+
+### ADR-005 – Deck Management
+
+**Decision:**
+
+Introduce a separate Deck class using Deck.h and Deck.cpp.
+
+**Justification:**
+
+Separating deck management from gameplay improves encapsulation, modularity, maintainability and reusability. It also establishes a foundation for player hands and card recycling.
+
+### ADR-006 – Memory Ownership
+
+**Decision:**
+
+Use two vectors of card pointers to separate owned cards from available cards.
+
+**Justification:**
+
+This approach allows cards to move between different collections without copying objects or transferring memory ownership. The Deck class remains responsible for memory deallocation through its destructor. Copying the Deck object was disabled to prevent duplicate memory deallocation.
+
+### Implementation
+
+The Deck class was introduced through Deck.h and Deck.cpp, transferring card generation and shuffling responsibilities from the main source file.
+Nested loops were implemented within the constructor to generate 50 unique cards. A destructor was introduced to release dynamically allocated Card objects.
+The getSize(), getCard() and drawCard() methods provide controlled access to the deck and support card removal without deleting the underlying objects.
+Obsolete random generation functions were removed, numerical card values were initialised and validation was introduced. Doxygen documentation and explanatory comments were added.
+
+### Evaluation
+
+The improved implementation provides modular deck management, unique card generation and controlled memory ownership. The C4244 and C6001 issues were addressed.
+Manual testing confirmed the generation of 50 unique cards and successful card drawing.
+Empty-deck boundary testing and comprehensive memory deallocation verification remain deferred until further gameplay functionality is implemented.
+
+See Tests 07–11 in [Testing Documentation](../testing/testing.md).
