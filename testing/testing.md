@@ -245,3 +245,18 @@ The Player class compiled successfully without reported error or warnings.
 Both players received five cards, reducing the available deck from 50 to 40 cards. The application completed successfully with exit code 0.
 
 ![Successful initial card dealing](evidence/TC-013-initial-card-dealing.png)
+
+---
+
+### Test 16 – Single-Round Gameplay and Card Replacement
+
+**Test:** Verify that both players can play a card and receive a replacement after the round.
+
+**Method:** Visual Studio – Ctrl + F5. Select card 2 and manually inspect the round output, hand sizes and remaining deck size.
+
+**Result:** PASS
+
+Both players successfully played a card, and the original letter comparison correctly determined a draw. Both hands decreased from five cards to four before 
+replacement cards restored them to five. The available deck decreased from 40 to 38 cards, and the updated human player's hand was displayed.
+
+![Single-round gameplay and card replacement](evidence/TC-016-single-round-replacement.png)
