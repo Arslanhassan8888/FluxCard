@@ -437,3 +437,104 @@ However, vector::erase() shifts subsequent elements, and memory ownership must r
 Testing confirmed successful card selection, removal and replacement. Complete game rules, scoring and tactical decisions remain pending.
 
 See Tests 12–16 in [Testing Documentation](../testing/testing.md).
+
+## 8. Game Rules Implementation – 24/12/2026 to 28/12/2026
+
+### Problem Analysis
+
+The original prototype determines the round winner through a basic numerical comparison of card letters.
+
+This approach does not satisfy the required game rules involving round adjustments, circular planetary relationships and charge comparison.
+Additional logic is required to determine automatic victories, draws and final round outcomes.
+
+### ADR-010 – Game Rules Separation
+
+**Alternatives considered:**
+
+- Implement all rule calculations directly within play_game().
+- Introduce a dedicated GameRules module.
+
+**Decision:**
+
+Introduce GameRules.h and GameRules.cpp to separate rule calculations from gameplay management.
+
+**Justification:**
+
+Separating rule calculations improves modularity, maintainability and reusability. 
+Individual rules can be evaluated independently without duplicating calculation logic throughout the application.
+
+### ADR-011 – Circular Planetary Comparison
+
+**Alternatives considered:**
+
+- Use conditional statements for individual planetary combinations.
+- Use a two-dimensional lookup table.
+- Use modular arithmetic with indexed planetary positions.
+
+**Decision:**
+
+Use modular arithmetic to calculate the circular distance between planets.
+
+**Justification:**
+
+Modular arithmetic reduces repetitive conditional statements and provides a consistent mechanism for handling circular relationships, including the transition from Saturn to Mercury.
+
+### Implementation
+
+The existing numerical card conversion function was transferred into the GameRules module. Additional functions were introduced to manage round adjustments, planetary positions, planetary 
+bonuses and charge comparison.
+
+The adjust_card_value() function increases numerical values during even rounds and decreases them during odd rounds.
+
+Adjusted values outside the permitted range are evaluated before planetary comparison to determine automatic victories or draws.
+
+The get_planet_index() function assigns a numerical position to each planet, while get_planet_bonus() calculates the circular distance between opposing planets.
+
+```cpp
+int distance = (opponentIndex - planetIndex + 5) % 5;
+```
+
+A distance of one provides a narrow victory bonus, while a distance of two provides a decisive victory bonus.
+
+The original numerical comparison was extended to support charge-based tie-breaking.
+
+**Before:**
+
+```cpp
+if (computer_value > human_value)
+{
+    cout << "Computer wins!" << endl;
+}
+else if (human_value > computer_value)
+{
+    cout << "Human wins!" << endl;
+}
+else
+{
+    cout << "A draw!" << endl;
+}
+```
+
+**After – charge comparison when adjusted values are equal:**
+
+```cpp
+int chargeResult = compare_charges(
+    human_card->getCharge(),
+    computer_card->getCharge(),
+    roundNumber);
+```
+
+The compare_charges() function returns a numerical result representing a human victory, computer victory or draw.
+Negative charges take precedence during odd rounds, while positive charges take precedence during even rounds. Identical charges result in a draw when both adjusted values are equal.
+Temporary numerical variables are used during calculations to preserve the original Card attributes. The complete round comparison was integrated into play_game().
+
+### Evaluation
+
+The GameRules module improves modularity, maintainability and reusability by centralising rule calculations. 
+Modular arithmetic reduces code duplication but depends on correct planetary ordering.
+
+Controlled manual testing addressed the limitations of randomised testing and confirmed correct round adjustments, planetary bonuses, automatic victories and charge-based tie-breaking.
+However, gameplay coordination and console interaction remain combined within flux_cards.cpp, requiring further modularisation.
+Score allocation, multiple-round gameplay and tactical computer decisions remain pending.
+
+See Tests 17–26 in [Testing Documentation](../testing/testing.md).
