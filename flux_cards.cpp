@@ -4,13 +4,13 @@
 #include "Deck.h"   // Required for the Deck class.
 #include "Player.h" // Required for the Player class.
 #include <string> // Required for string operations.
+#include "GameRules.h" 
 
 
 using namespace std;
 
 void test_shuffle(const Deck& flux_deck);
-void play_game(Deck& flux_deck, Player& human, Player& computer);
-int get_card_value(char card_value);
+void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber);
 void deal_cards(Deck& flux_deck, Player& human, Player& computer);
 void display_hand(const Player& player);
 int select_card(const Player& player);
@@ -42,7 +42,8 @@ int main()
         << flux_deck.getSize() << endl;
 
     // Execute a single round.
-    play_game(flux_deck, human, computer);
+    int roundNumber = 1;
+    play_game(flux_deck, human, computer, roundNumber);
 
     return 0;
 }
@@ -52,8 +53,9 @@ int main()
  * @param flux_deck Reference to the deck.
  * @param human Reference to the human player.
  * @param computer Reference to the computer player.
+ * @param roundNumber Current round number.
  */
-void play_game(Deck& flux_deck, Player& human, Player& computer)
+void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber)
 { 
     // Check whether both players have available cards.
     if (human.getHandSize() == 0 || computer.getHandSize() == 0)
@@ -67,6 +69,10 @@ void play_game(Deck& flux_deck, Player& human, Player& computer)
         cout << "Not enough replacement cards." << endl;
         return;
     }
+    // Display the current round number.
+    cout << endl;
+    cout << "Round " << roundNumber << endl;
+
 
     // Display the human player's hand.
     display_hand(human);
@@ -93,26 +99,59 @@ void play_game(Deck& flux_deck, Player& human, Player& computer)
     cout << "Computer played: ";
     display_card(*computer_card);
 
-    // Convert card letters into numerical values.
+    // Convert the original card letters into numerical values.
     int computer_value = get_card_value(computer_card->getValue());
     int human_value = get_card_value(human_card->getValue());
 
-    // Determine the winner using the original letter comparison.
+
     if (computer_value == 0 || human_value == 0)
     {
         cout << "Invalid card value." << endl;
     }
-    else if (computer_value > human_value)
-    {
-        cout << "Computer wins!" << endl;
-    }
-    else if (human_value > computer_value)
-    {
-        cout << "Human wins!" << endl;
-    }
     else
     {
-        cout << "A draw!" << endl;
+        // Apply the odd or even round adjustment.
+        computer_value = adjust_card_value(computer_value, roundNumber);
+        human_value = adjust_card_value(human_value, roundNumber);
+
+        cout << endl;
+        cout << "Stage 1 - Round adjustment" << endl;
+
+        cout << "Human adjusted value: " << human_value << endl;
+        cout << "Computer adjusted value: " << computer_value << endl;
+
+        // Check whether either adjusted value is outside the permitted range.
+        bool humanOutsideRange = human_value < 1 || human_value > 5;
+        bool computerOutsideRange = computer_value < 1 || computer_value > 5;
+
+        // Determine automatic losses or draws before further comparisons.
+        if (humanOutsideRange && computerOutsideRange)
+        {
+            cout << "A draw! Both cards are outside the permitted range." << endl;
+            cout << "Neither player receives a point." << endl;
+        }
+        else if (humanOutsideRange)
+        {
+            cout << "Computer wins automatically!" << endl;
+        }
+        else if (computerOutsideRange)
+        {
+            cout << "Human wins automatically!" << endl;
+        }
+        // Temporarily compare card letters until Stages 2 and 3 are implemented.
+        else if (computer_value > human_value)
+        {
+            cout << "Computer wins!" << endl;
+        }
+        
+        else if (human_value > computer_value)
+        {
+            cout << "Human wins!" << endl;
+        }
+        else
+        {
+            cout << "A draw!" << endl;
+        }
     }
 
     // Display both hand sizes after playing.
@@ -145,37 +184,6 @@ void play_game(Deck& flux_deck, Player& human, Player& computer)
     display_hand(human);
 }
 
-/**
- * @brief Converts a card letter into a numerical value.
- * @param the_card_value The letter of the card.
- * @return A value from 1 to 5, or 0 if the letter is invalid.
- */
-int get_card_value(char the_card_value)
-{
-    // Initialise to zero to represent an invalid card letter.
-    int int_value = 0;
-
-    switch (the_card_value)
-    {
-    case 'A':
-        int_value = 1;
-        break;
-    case 'B':
-        int_value = 2;
-        break;
-    case 'C':
-        int_value = 3;
-        break;
-    case 'D':
-        int_value = 4;
-        break;
-    case 'E':
-        int_value = 5;
-        break;
-    }
-
-    return int_value;
-}
 
 /**
  * @brief Displays the deck size and up to five cards for testing.
