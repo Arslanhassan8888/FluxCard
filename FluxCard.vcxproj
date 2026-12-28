@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Card.cpp" />
+    <ClCompile Include="ConsoleUI.cpp" />
     <ClCompile Include="GameRules.cpp" />
     <ClCompile Include="Deck.cpp" />
     <ClCompile Include="flux_cards.cpp" />
@@ -147,6 +148,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Card.h" />
+    <ClInclude Include="ConsoleUI.h" />
     <ClInclude Include="Deck.h" />
     <ClInclude Include="GameRules.h" />
     <ClInclude Include="Player.h" />
