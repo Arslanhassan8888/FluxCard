@@ -260,3 +260,31 @@ Both players successfully played a card, and the original letter comparison corr
 replacement cards restored them to five. The available deck decreased from 40 to 38 cards, and the updated human player's hand was displayed.
 
 ![Single-round gameplay and card replacement](evidence/TC-016-single-round-replacement.png)
+
+## Game Rules Implementation – 24/12/2026
+
+### Test 17 – Odd-Round Adjustment
+
+**Test:** Verify that card values decrease by one during odd rounds and that a value below A results in an automatic loss.
+
+**Method:** Visual Studio – Ctrl + F5. Set the round number to 1 and select a card with the letter A.
+
+**Result:** PASS
+
+The human's card decreased from numerical value 1 to 0, while the computer's card decreased from 4 to 3. The computer correctly won automatically. Replacement cards were dealt successfully.
+
+![Odd-round adjustment](evidence/TC-017-odd-round-adjustment.png)
+
+---
+
+### Test 18 – Even-Round Adjustment
+
+**Test:** Verify that card values increase by one during even rounds and that a value above E results in an automatic loss.
+
+**Method:** Visual Studio – Ctrl + F5. Temporarily set the round number to 2 and select a card with the letter E.
+
+**Result:** PASS
+
+The human's card increased from numerical value 5 to 6, while the computer's card increased from 1 to 2. The computer correctly won automatically. Replacement cards were dealt successfully.
+
+![Even-round adjustment](evidence/TC-018-even-round-adjustment.png)
