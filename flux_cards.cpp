@@ -141,12 +141,16 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
         
         else
         {
+            // Calculate the planetary bonus for each player.
             int humanBonus = get_planet_bonus(
                 human_card->getSuit(), computer_card->getSuit());
 
             int computerBonus = get_planet_bonus(
                 computer_card->getSuit(), human_card->getSuit());
 
+            // Apply bonuses without modifying the original Card objects.
+            human_value += humanBonus;
+            computer_value += computerBonus;
             human_value += humanBonus;
             computer_value += computerBonus;
 
@@ -159,6 +163,7 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
             cout << "Human adjusted value: " << human_value << endl;
             cout << "Computer adjusted value: " << computer_value << endl;
 
+            // Compare the adjusted card values.
             if (computer_value > human_value)
             {
                 cout << "Computer wins!" << endl;

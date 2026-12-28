@@ -49,12 +49,17 @@ int adjust_card_value(int value, int roundNumber)
     }
 }
 
+/**
+ * @brief Retrieves the position of a planet in the circular sequence.
+ */
 int get_planet_index(const string& planet)
 {
+    // Define the planets in their circular sequence.
     string planets[5] = {
         "Mercury", "Venus", "Mars", "Jupiter", "Saturn"
     };
 
+    // Search for the matching planet.
     for (int i = 0; i < 5; i++)
     {
         if (planet == planets[i])
@@ -63,21 +68,29 @@ int get_planet_index(const string& planet)
         }
     }
 
+    // Return -1 if the planet is not recognised.
     return -1;
 }
 
+/**
+ * @brief Calculates the bonus using circular planetary relationships.
+ */
 int get_planet_bonus(const string& planet, const string& opponentPlanet)
 {
+    // Retrieve the numerical position of each planet.
     int planetIndex = get_planet_index(planet);
     int opponentIndex = get_planet_index(opponentPlanet);
 
+    // Reject invalid planetary positions.
     if (planetIndex == -1 || opponentIndex == -1)
     {
         return 0;
     }
 
+    // Calculate the forward distance within the circular sequence.
     int distance = (opponentIndex - planetIndex + 5) % 5;
 
+    // Determine the bonus based on the planetary distance.
     if (distance == 1)
     {
         return 1;

@@ -80,7 +80,7 @@ as the winner.
 
 **Method:** Manual inspection of the program output during Tests 03 and 06.
 
-**Retest:** PASS – The improved generation algorithm produced 50 unique cards. See Test 09.
+**Result:** FAIL
 
 **Problem encountered:**
 
@@ -94,7 +94,7 @@ Two identical cards (A of Venus with a positive charge) appeared in the shuffled
 
 Replaced random card generation with nested loops to generate every combination of letter, planet and charge exactly once.
 
-**Retest:**
+**Retest:** PASS
 
 The deck now contains 50 cards, and the displayed combinations show systematic generation without visible duplicates. See Test 09.
 
@@ -166,12 +166,13 @@ The application successfully created and shuffled the deck, displayed card infor
 
 ### Test 09 – Deck Generation Verification
 
-**Test:** Verify that the improved generation algorithm creates a complete deck of 50 cards without duplicate combinations.
+**Test:** Verify that the improved generation algorithm creates a complete deck of 50 unique cards.
 
-**Method:** Temporarily display all cards and the total deck size. Manually inspect the generated card combinations before shuffling.
+**Method:** Display all cards and the total deck size. Manually inspect the generated combinations before shuffling.
 
-**Result:** PARTIAL PASS – Deck size confirmed and displayed combinations verified.
-The deck contained exactly 50 cards. The displayed ordered combinations demonstrated systematic generation of letters, planets and charges without visible duplicates.
+**Result:** PASS
+
+The deck contained exactly 50 unique cards. Manual inspection confirmed that each planet contained all five letters with both positive and negative charges.
 
 ![Deck generation verification](evidence/TC-009-deck-generation-verification.png)
 
@@ -183,9 +184,7 @@ The deck contained exactly 50 cards. The displayed ordered combinations demonstr
 
 **Method:** Visual Studio compilation and Error List inspection.
 
-**Result:** PASS
-
-The deck contained exactly 50 unique cards. Manual inspection confirmed that each planet contained all five letters with both positive and negative charges.
+**Result:** FAIL – Code analysis warnings.
 
 **Problem encountered:**
 
@@ -220,17 +219,19 @@ observed runtime errors.
 
 ## Player and Hand Management - 24/12/2026
 
-## Test 12 - Player Class Complilation
+### Test 12 – Player Class Compilation
 
-**Test:// Veify that the Player class compiles successfully and is correctly integrated into the existing application.
+**Test:** Verify that the Player class compiles successfully and is correctly integrated into the existing application.
 
-**Method:** Visual Studio - Ctrl + Shift + B.
+**Method:** Visual Studio – Ctrl + Shift + B.
 
 **Result:** PASS
 
-The Player class compiled successfully without reported error or warnings.
+The Player class compiled successfully without reported errors or warnings.
 
 ![Successful Player compilation](evidence/TC-012-player-build-success.png)
+
+---
 
 ---
 
@@ -238,13 +239,40 @@ The Player class compiled successfully without reported error or warnings.
 
 **Test:** Verify that five cards are dealt to each player and removed from the available deck.
 
-**Method:** Executethe application using Visual Studio (Ctrl + F5) and inspect the output.
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the output.
 
 **Result:** PASS
 
 Both players received five cards, reducing the available deck from 50 to 40 cards. The application completed successfully with exit code 0.
 
 ![Successful initial card dealing](evidence/TC-013-initial-card-dealing.png)
+
+---
+### Test 14 – Player Hand Display
+
+**Test:** Verify that the human player's hand displays all available cards with their letter, planet and charge.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and manually inspect the displayed hand.
+
+**Result:** PASS
+
+The human player's five cards were correctly displayed with numbered positions, letters, planet names and positive or negative charges. Both players retained five cards, and 40 cards remained in the deck.
+
+![Player hand display](evidence/TC-014-player-hand-display.png)
+
+---
+
+### Test 15 – Card Selection and Input Validation
+
+**Test:** Verify that invalid card selections are rejected and that a valid selection removes the corresponding card from the player's hand.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5). Enter invalid selections 0 and 10, followed by the valid selection 2.
+
+**Result:** PASS
+
+Both invalid selections were rejected, and the application requested a valid input. Selecting card 2 correctly retrieved and removed the corresponding card, reducing the human player's hand from five cards to four.
+
+![Card selection and input validation](evidence/TC-015-card-selection-validation.png)
 
 ---
 
@@ -288,3 +316,61 @@ The human's card decreased from numerical value 1 to 0, while the computer's car
 The human's card increased from numerical value 5 to 6, while the computer's card increased from 1 to 2. The computer correctly won automatically. Replacement cards were dealt successfully.
 
 ![Even-round adjustment](evidence/TC-018-even-round-adjustment.png)
+
+## Planetary Comparison – 28/12/2026
+
+### Test 19 – Identical Planetary Suits
+
+**Test:** Verify that neither player receives a planetary bonus when both cards belong to the same planet.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the adjusted values and planetary bonuses.
+
+**Result:** PASS
+
+Both players played Venus cards and correctly received no planetary bonus. The adjusted values remained 2 and 4, resulting in a computer victory. Replacement cards were dealt successfully.
+
+![Identical planetary comparison](evidence/TC-019-identical-planet-comparison.png)
+
+---
+
+### Test 20 – Narrow Planetary Victory
+
+**Test:** Verify that a narrow planetary victory increases the winning card's adjusted value by one.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the planetary bonuses and adjusted values.
+
+**Result:** PASS
+
+Jupiter achieved a narrow victory against Saturn. The computer correctly received a +1 bonus, increasing its adjusted value from 3 to 4. The human's adjusted value remained 2, resulting in a computer victory.
+
+![Narrow planetary victory](evidence/TC-020-narrow-planetary-victory.png)
+
+---
+
+### Test 21 – Decisive Planetary Victory
+
+**Test:** Verify that a decisive planetary victory increases the winning card's adjusted value by two.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the planetary bonuses and final adjusted values.
+
+**Result:** PASS
+
+Venus achieved a decisive victory against Jupiter. The computer correctly received a +2 bonus, increasing its adjusted value from 1 to 3. However, the human retained the higher adjusted value of 4 and correctly won the round.
+
+![Decisive planetary victory](evidence/TC-021-decisive-planetary-victory.png)
+
+---
+
+### Test 22 – Circular Planetary Comparison
+
+**Test:** Verify that planetary relationships are correctly calculated across the circular sequence boundary.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the planetary bonuses when Saturn is compared against Venus.
+
+**Result:** PASS – Planetary comparison.
+
+Saturn correctly received a +2 bonus against Venus, demonstrating that modular arithmetic handles circular planetary relationships. The human's adjusted value increased from 2 to 4, matching the computer's adjusted value.
+
+The application reported a draw based on equal numerical values. Charge comparison was not implemented at the time of testing.
+
+![Circular planetary comparison](evidence/TC-022-circular-planetary-comparison.png)
