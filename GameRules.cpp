@@ -48,3 +48,46 @@ int adjust_card_value(int value, int roundNumber)
         return value - 1;
     }
 }
+
+int get_planet_index(const string& planet)
+{
+    string planets[5] = {
+        "Mercury", "Venus", "Mars", "Jupiter", "Saturn"
+    };
+
+    for (int i = 0; i < 5; i++)
+    {
+        if (planet == planets[i])
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int get_planet_bonus(const string& planet, const string& opponentPlanet)
+{
+    int planetIndex = get_planet_index(planet);
+    int opponentIndex = get_planet_index(opponentPlanet);
+
+    if (planetIndex == -1 || opponentIndex == -1)
+    {
+        return 0;
+    }
+
+    int distance = (opponentIndex - planetIndex + 5) % 5;
+
+    if (distance == 1)
+    {
+        return 1;
+    }
+    else if (distance == 2)
+    {
+        return 2;
+    }
+    else
+    {
+        return 0;
+    }
+}

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 /**
  * @brief Converts a card letter into a numerical value.
  * @param the_card_value The letter of the card.
@@ -16,3 +18,7 @@ int get_card_value(char the_card_value);
  * @pre The round number must be positive.
  */
 int adjust_card_value(int value, int roundNumber);
+
+int get_planet_index(const std::string& planet);
+
+int get_planet_bonus(const std::string& planet, const std::string& opponentPlanet);
