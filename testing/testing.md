@@ -374,3 +374,88 @@ Saturn correctly received a +2 bonus against Venus, demonstrating that modular a
 The application reported a draw based on equal numerical values. Charge comparison was not implemented at the time of testing.
 
 ![Circular planetary comparison](evidence/TC-022-circular-planetary-comparison.png)
+
+## Final Card Comparison – 28/12/2026
+
+### Test 23 – Post-Bonus Value Boundary
+
+**Test:** Verify that an adjusted card value above E remains valid after applying a planetary bonus.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the adjusted values and round result.
+
+**Result:** PASS
+
+The computer played E of Mercury against B of Mars. After the odd-round adjustment, the computer's value decreased from 5 to 4. A decisive planetary victory then increased its value to 6.
+
+The application correctly accepted the value above E and announced the computer as the winner.
+
+![Post-bonus value boundary](evidence/TC-023-post-bonus-value-boundary.png)
+
+---
+
+### Test 24 – Identical-Charge Draw
+
+**Test:** Verify that a draw is declared when both cards have equal adjusted numerical values and identical charges.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and inspect the final adjusted values, charges and round result.
+
+**Result:** PASS
+
+The human played D of Venus and the computer played B of Saturn. Following the round adjustment and planetary comparison, both cards had an adjusted value of 3 and a negative charge.
+
+The application correctly declared a draw.
+
+![Identical-charge draw](evidence/TC-024-identical-charge-draw.png)
+
+---
+
+### Test 25 – Odd-Round Charge Comparison
+
+**Test:** Verify that a negative charge wins when both cards 
+have equal adjusted values during an odd round.
+
+**Method:** Visual Studio – Ctrl + F5. Temporarily disable 
+deck shuffling and select the computer's second card to 
+establish reproducible testing conditions. Set the round 
+number to 1 and select card 2.
+
+**Result:** PASS
+
+The human played D of Saturn (Negative), while the computer 
+played D of Saturn (Positive). Both numerical values 
+decreased from 4 to 3. Neither player received a planetary 
+bonus because both cards belonged to Saturn.
+
+The human correctly won through charge comparison, confirming 
+that negative charges take precedence during odd rounds 
+when adjusted values are equal.
+
+Replacement cards were dealt successfully.
+
+![Odd-round charge comparison](evidence/TC-025-odd-round-charge-comparison.png)
+
+---
+
+### Test 26 – Even-Round Charge Comparison
+
+**Test:** Verify that a positive charge wins when both cards
+have equal adjusted values during an even round.
+
+**Method:** Visual Studio – Ctrl + F5. Maintain the controlled
+testing conditions established in Test 25. Temporarily set
+the round number to 2 and select card 2.
+
+**Result:** PASS
+
+The human played D of Saturn (Negative), while the computer
+played D of Saturn (Positive). Both numerical values
+increased from 4 to 5. Neither player received a planetary
+bonus because both cards belonged to Saturn.
+
+The computer correctly won through charge comparison,
+confirming that positive charges take precedence during
+even rounds when adjusted values are equal.
+
+Replacement cards were dealt successfully.
+
+![Even-round charge comparison](evidence/TC-026-even-round-charge-comparison.png)

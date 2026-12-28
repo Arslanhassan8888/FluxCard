@@ -34,3 +34,14 @@ int get_planet_index(const std::string& planet);
  * or 0 if no bonus applies or a planet is invalid.
  */
 int get_planet_bonus(const std::string& planet, const std::string& opponentPlanet);
+
+/**
+ * @brief Resolves equal adjusted card values using charge comparison.
+ * @param humanCharge Charge of the human player's card.
+ * @param computerCharge Charge of the computer player's card.
+ * @param roundNumber Current round number.
+ * @return 1 for a human victory, -1 for a computer victory,
+ * or 0 if both charges are identical.
+ * @pre The round number must be positive.
+ */
+int compare_charges(bool humanCharge, bool computerCharge, int roundNumber);

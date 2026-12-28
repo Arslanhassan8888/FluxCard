@@ -104,3 +104,38 @@ int get_planet_bonus(const string& planet, const string& opponentPlanet)
         return 0;
     }
 }
+/**
+ * @brief Compares card charges according to round parity.
+ */
+int compare_charges(bool humanCharge, bool computerCharge, int roundNumber)
+{
+    // Identical charges result in a draw.
+    if (humanCharge == computerCharge)
+    {
+        return 0;
+    }
+    // Positive charges take precedence during even rounds.
+    if (roundNumber % 2 == 0)
+    {
+        if (humanCharge == true)
+        {
+            return 1;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+    else
+    {
+        // Negative charges take precedence during odd rounds
+        if (humanCharge == false)
+        {
+            return 1;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+}

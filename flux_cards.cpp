@@ -4,7 +4,7 @@
 #include "Deck.h"   // Required for the Deck class.
 #include "Player.h" // Required for the Player class.
 #include <string> // Required for string operations.
-#include "GameRules.h" 
+#include "GameRules.h" // Required for game rule calculations.
 
 
 using namespace std;
@@ -151,8 +151,7 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
             // Apply bonuses without modifying the original Card objects.
             human_value += humanBonus;
             computer_value += computerBonus;
-            human_value += humanBonus;
-            computer_value += computerBonus;
+
 
             cout << endl;
             cout << "Stage 2 - Planetary comparison" << endl;
@@ -163,7 +162,10 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
             cout << "Human adjusted value: " << human_value << endl;
             cout << "Computer adjusted value: " << computer_value << endl;
 
-            // Compare the adjusted card values.
+            cout << endl;
+            cout << "Stage 3 - Final comparison" << endl;
+
+            // Determine the winner using the adjusted numerical values.
             if (computer_value > human_value)
             {
                 cout << "Computer wins!" << endl;
@@ -174,7 +176,27 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
             }
             else
             {
-                cout << "A draw!" << endl;
+                cout << "Adjusted values are equal." << endl;
+
+                // Resolve equal adjusted values using charge comparison.
+                int chargeResult = compare_charges(
+                    human_card->getCharge(),
+                    computer_card->getCharge(),
+                    roundNumber);
+
+                // Determine the winner or draw from the charge comparison result.
+                if (chargeResult == 1)
+                {
+                    cout << "Human wins by charge comparison!" << endl;
+                }
+                else if (chargeResult == -1)
+                {
+                    cout << "Computer wins by charge comparison!" << endl;
+                }
+                else
+                {
+                    cout << "A draw! Both cards have equal values and charges." << endl;
+                }
             }
         }
     }
@@ -321,3 +343,4 @@ void display_card(const Card& card)
     cout << card.getValue()
         << " of " << card.getSuit()<< " (" << (card.getCharge() ? "Positive" : "Negative") << ")" << endl;
 }
+
