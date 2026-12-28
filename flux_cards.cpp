@@ -87,7 +87,7 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
 
     // Remove the selected card from each player's hand.
     Card* human_card = human.playCard(selectedIndex);
-    // Temporarily select the computer's first available card.
+    // Select the computer's first available card.
     Card* computer_card = computer.playCard(0);
 
     // Display both played cards.
@@ -138,19 +138,39 @@ void play_game(Deck& flux_deck, Player& human, Player& computer, int roundNumber
         {
             cout << "Human wins automatically!" << endl;
         }
-        // Temporarily compare card letters until Stages 2 and 3 are implemented.
-        else if (computer_value > human_value)
-        {
-            cout << "Computer wins!" << endl;
-        }
         
-        else if (human_value > computer_value)
-        {
-            cout << "Human wins!" << endl;
-        }
         else
         {
-            cout << "A draw!" << endl;
+            int humanBonus = get_planet_bonus(
+                human_card->getSuit(), computer_card->getSuit());
+
+            int computerBonus = get_planet_bonus(
+                computer_card->getSuit(), human_card->getSuit());
+
+            human_value += humanBonus;
+            computer_value += computerBonus;
+
+            cout << endl;
+            cout << "Stage 2 - Planetary comparison" << endl;
+
+            cout << "Human planetary bonus: +" << humanBonus << endl;
+            cout << "Computer planetary bonus: +" << computerBonus << endl;
+
+            cout << "Human adjusted value: " << human_value << endl;
+            cout << "Computer adjusted value: " << computer_value << endl;
+
+            if (computer_value > human_value)
+            {
+                cout << "Computer wins!" << endl;
+            }
+            else if (human_value > computer_value)
+            {
+                cout << "Human wins!" << endl;
+            }
+            else
+            {
+                cout << "A draw!" << endl;
+            }
         }
     }
 
