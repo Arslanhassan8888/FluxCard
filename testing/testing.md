@@ -615,3 +615,21 @@ Round 21 completed successfully. The available deck contained 38 cards, the disc
 All 50 cards were accounted for. The computer was correctly announced as the overall winner with a final score of 13–9.
 
 ![Successful card recycling](evidence/TC-037-card-recycling-after.png)
+
+## Memory Management Verification – 29/12/2026
+
+### Test 38 – Dynamic Memory Deallocation
+
+**Test:** Verify that dynamically allocated memory is released following normal game completion.
+
+**Method:** Temporarily introduce the Visual C++ CRT debug function _CrtDumpMemoryLeaks() in flux_cards.cpp.
+
+Execute the application using Visual Studio in Debug mode (F5),complete three rounds and inspect the memory verification result.
+
+**Result:** PASS
+
+The application completed successfully with exit code 0.The CRT debug heap reported no memory leaks following the destruction of the game objects.
+No outstanding memory allocations were detected during the tested scenario.
+The temporary diagnostic code was removed following verification.
+
+![Memory management verification](evidence/TC-038-memory-management-verification.png)
