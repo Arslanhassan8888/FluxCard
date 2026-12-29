@@ -586,3 +586,87 @@ Existing gameplay logic, game rules and memory ownership arrangements were prese
 The revised architecture improves modularity, encapsulation and separation of concerns. 
 Reducing main() to a minimal entry point simplifies application organisation and future development.
 However, some gameplay-related console output remains within the Game class, and the additional modules introduce more dependencies between source files.
+
+## 10. Score Management and Multiple-Round Gameplay – 29/12/2026
+
+### Problem Analysis
+
+The application supports individual round evaluation but does not allocate points, maintain cumulative scores or support multiple rounds.
+Additional functionality is required to manage game progression, validate the number of rounds and determine the overall winner.
+
+### ADR-013 – Score Management
+
+**Alternatives considered:**
+
+- Maintain scores using separate variables within the Game class.
+- Manage scores through the existing Player class.
+
+**Decision:**
+
+Use the existing private score attribute and public getScore() and addPoint() methods within the Player class.
+
+**Justification:**
+
+This approach maintains encapsulation, avoids duplicated player information and provides controlled access to score attributes.
+
+### ADR-014 – Game Loop and Termination
+
+**Alternatives considered:**
+
+- Execute a fixed number of rounds.
+- Continue gameplay until the deck becomes unavailable.
+- Allow the player to select the number of rounds.
+
+**Decision:**
+
+Introduce a configurable round count with a controlled while loop.
+
+**Justification:**
+
+Allowing players to select the number of rounds provides greater flexibility. Boolean return values allow gameplay to terminate safely when a round cannot be completed.
+
+### Implementation
+
+The getScore() method was implemented within the Player class. Point allocation was integrated into the existing round evaluation logic according to the game rules.
+The winner receives one point. A final draw awards one point to each player, while an automatic draw awards no points.
+The display_scores() function was introduced within the ConsoleUI module to provide reusable scoreboard functionality.
+The play_game() method was changed from void to bool, allowing the game loop to identify successful round completion.
+
+**Before:**
+
+```cpp
+int roundNumber = 1;
+play_game(flux_deck, human, computer, roundNumber);
+```
+
+**After:**
+
+```cpp
+while (roundNumber <= totalRounds)
+{
+    if (!play_game(flux_deck, human, computer, roundNumber))
+    {
+        cout << "Game ended before all rounds were completed." << endl;
+        return;
+    }
+
+    roundNumber++;
+}
+```
+
+The select_round_count() function was introduced to validate the player's preferred number of rounds.
+The maximum number of rounds is calculated dynamically according to the available replacement cards.
+
+```cpp
+int maxRounds = flux_deck.getSize() / 2;
+```
+
+Following the completion of all selected rounds, cumulative scores are compared to determine the overall winner or draw.
+
+### Evaluation
+
+Score management within the Player class preserves encapsulation,while the game loop supports continuous gameplay and cumulative scoring.
+Configurable round counts improve flexibility, and input validation prevents invalid selections. Testing confirmed correct point allocation, round progression and successful game termination.
+However, gameplay is currently limited to 20 rounds because played cards are not recycled. The computer also continues to select its first available card.
+
+See Tests 27–35 in [Testing Documentation](../testing/testing.md).
