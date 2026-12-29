@@ -24,8 +24,9 @@ private:
      * @param human Reference to the human player.
      * @param computer Reference to the computer player.
      * @param roundNumber Current round number.
+     * @return true if the round completes, or false if gameplay cannot continue.
      */
-    void play_game(Deck& flux_deck, Player& human,
+    bool play_game(Deck& flux_deck, Player& human,
         Player& computer, int roundNumber);
 
     /**

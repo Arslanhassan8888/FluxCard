@@ -33,10 +33,21 @@ void Game::start()
     cout << "Remaining cards: "
         << flux_deck.getSize() << endl;
 
-    // Execute a single round.
+    // Initialise the round counter.
     int roundNumber = 1;
 
-    play_game(flux_deck, human, computer, roundNumber);
+    // Continue gameplay until a round cannot be completed.
+    while (true)
+    {
+        // Terminate the game loop if gameplay cannot continue.
+        if (!play_game(flux_deck, human, computer, roundNumber))
+        {
+            break;
+        }
+
+        // Advance to the next round.
+        roundNumber++;
+    }
 }
 
 /**
@@ -45,22 +56,23 @@ void Game::start()
  * @param human Reference to the human player.
  * @param computer Reference to the computer player.
  * @param roundNumber Current round number.
+ * @return true if the round completes, or false if gameplay cannot continue.
  */
-void Game::play_game(Deck& flux_deck, Player& human,
+bool Game::play_game(Deck& flux_deck, Player& human,
     Player& computer, int roundNumber)
 {
     // Check whether both players have available cards.
     if (human.getHandSize() == 0 || computer.getHandSize() == 0)
     {
         cout << "Not enough cards to play a round." << endl;
-        return;
+        return false;
     }
 
     // Check whether enough replacement cards are available.
     if (flux_deck.getSize() < 2)
     {
         cout << "Not enough replacement cards." << endl;
-        return;
+        return false;
     }
 
     // Display the current round number.
@@ -76,7 +88,7 @@ void Game::play_game(Deck& flux_deck, Player& human,
     // Terminate the round if card selection is unavailable.
     if (selectedIndex == -1)
     {
-        return;
+        return false;
     }
 
     // Remove the selected card from the human player's hand.
@@ -234,6 +246,9 @@ void Game::play_game(Deck& flux_deck, Player& human,
 
     // Display the human player's updated hand.
     display_hand(human);
+
+    // Indicate that the round completed successfully.
+    return true;
 }
 
 /**
