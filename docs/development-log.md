@@ -670,3 +670,71 @@ Configurable round counts improve flexibility, and input validation prevents inv
 However, gameplay is currently limited to 20 rounds because played cards are not recycled. The computer also continues to select its first available card.
 
 See Tests 27–35 in [Testing Documentation](../testing/testing.md).
+
+## 11. Discard Pile Management and Card Recycling – 29/12/2026
+
+### Problem Analysis
+
+Previously, played cards were removed from player hands but were not tracked in a separate collection. Although the Deck retained ownership of these objects, they could not be reused during gameplay.
+
+The available deck contained 40 cards after initial dealing, limiting the game to 20 rounds when two replacement cards were drawn per round.
+A recycling mechanism was required to support longer games.
+
+### ADR-015 – Discard Pile and Card Recycling
+
+**Alternatives considered:**
+
+- Generate new Card objects when the available deck is exhausted.
+- Return played cards immediately to the available deck.
+- Maintain a separate discard pile and recycle it when required.
+
+**Decision:** Introduce a separate discard pile and automatically recycle discarded card pointers when insufficient replacement cards remain.
+
+**Justification:** This preserves the original 50 unique Card objects and prevents played cards from immediately returning to circulation.
+Reusing existing pointers avoids unnecessary Card object allocation and preserves the established memory ownership structure.
+
+### Implementation
+
+A third vector of Card pointers, discardedCards, was introduced within the Deck class.
+
+The discardCard() method validates incoming pointers by checking for null values, deck ownership and duplicate entries. 
+It also prevents cards that remain available for drawing from being discarded.
+The Game class now transfers both played cards into the discard pile before drawing replacement cards.
+
+```cpp
+flux_deck.discardCard(human_card);
+flux_deck.discardCard(computer_card);
+```
+
+The recycleDiscardedCards() method transfers existing pointers back into the available deck using vector::insert().
+
+```cpp
+cards.insert(
+    cards.end(),
+    discardedCards.begin(),
+    discardedCards.end()
+);
+
+discardedCards.clear();
+
+shuffleCards();
+```
+
+Clearing the discard vector removes stored pointers without deleting the underlying Card objects. The ownedCards vector continues to retain ownership of all dynamically allocated cards.
+
+Automatic recycling was integrated into play_game() and is triggered when fewer than two replacement cards remain available.
+
+The previous deck-dependent round limit was replaced with a practical application limit of 100 rounds.
+
+### Evaluation
+
+The discard pile provides clearer tracking of played cards and maintains separation between ownership and card availability.
+A three-round test confirmed that discarded cards accumulated correctly while both players retained five cards.
+A 21-round test successfully exhausted the available deck, triggered automatic recycling and completed the requested game.
+All 50 cards were accounted for at the observed checkpoints.
+
+The additional vector introduces a small pointer-storage overhead but avoids allocating new Card objects during recycling. The Deck remains responsible for deleting its owned objects.
+
+The gameplay tests confirm correct card-count management and successful recycling. However, independent memory leak verification remains outstanding.
+
+See Tests 36–37 in [Testing Documentation](../testing/testing.md).
