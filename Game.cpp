@@ -33,20 +33,50 @@ void Game::start()
     cout << "Remaining cards: "
         << flux_deck.getSize() << endl;
 
+    // Calculate the maximum rounds based on available replacement cards.
+    int maxRounds = flux_deck.getSize() / 2;
+    // Request the desired number of rounds.
+    int totalRounds = select_round_count(maxRounds);
+    // Terminate if round selection is unavailable.
+    if (totalRounds == -1)
+    {
+        return;
+    }
+
     // Initialise the round counter.
     int roundNumber = 1;
-
-    // Continue gameplay until a round cannot be completed.
-    while (true)
+    // Continue gameplay until the selected number of rounds is completed.
+    while (roundNumber <= totalRounds)
     {
-        // Terminate the game loop if gameplay cannot continue.
+        // Terminate gameplay if the current round cannot be completed.
         if (!play_game(flux_deck, human, computer, roundNumber))
         {
-            break;
+            cout << "Game ended before all rounds were completed." << endl;
+            return;
         }
 
         // Advance to the next round.
         roundNumber++;
+    }
+
+    // Announce game completion and display the final scores.
+    cout << endl;
+    cout << "Game over!" << endl;
+
+    display_scores(human, computer);
+
+    // Compare cumulative scores to determine the overall outcome.
+    if (human.getScore() > computer.getScore())
+    {
+        cout << "Human wins the game!" << endl;
+    }
+    else if (computer.getScore() > human.getScore())
+    {
+        cout << "Computer wins the game!" << endl;
+    }
+    else
+    {
+        cout << "The game ends in a draw!" << endl;
     }
 }
 
