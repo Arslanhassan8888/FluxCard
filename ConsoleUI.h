@@ -21,3 +21,10 @@ int select_card(const Player& player);
  * @param card Constant reference to the card.
  */
 void display_card(const Card& card);
+
+/**
+ * @brief Displays the current scores of both players.
+ * @param human Constant reference to the human player.
+ * @param computer Constant reference to the computer player.
+ */
+void display_scores(const Player& human, const Player& computer);

@@ -72,3 +72,17 @@ void display_card(const Card& card)
     cout << card.getValue()
         << " of " << card.getSuit() << " (" << (card.getCharge() ? "Positive" : "Negative") << ")" << endl;
 }
+/**
+ * @brief Displays the current scoreboard.
+ */
+void display_scores(const Player& human, const Player& computer)
+{
+    cout << endl;
+    cout << "Current scores" << endl;
+
+    cout << human.getName() << ": "
+        << human.getScore() << endl;
+
+    cout << computer.getName() << ": "
+        << computer.getScore() << endl;
+}

@@ -127,10 +127,12 @@ void Game::play_game(Deck& flux_deck, Player& human,
         }
         else if (humanOutsideRange)
         {
+            computer.addPoint();
             cout << "Computer wins automatically!" << endl;
         }
         else if (computerOutsideRange)
         {
+            human.addPoint();
             cout << "Human wins automatically!" << endl;
         }
         else
@@ -161,10 +163,12 @@ void Game::play_game(Deck& flux_deck, Player& human,
             // Determine the winner using the adjusted numerical values.
             if (computer_value > human_value)
             {
+                computer.addPoint();
                 cout << "Computer wins!" << endl;
             }
             else if (human_value > computer_value)
             {
+                human.addPoint();
                 cout << "Human wins!" << endl;
             }
             else
@@ -180,19 +184,27 @@ void Game::play_game(Deck& flux_deck, Player& human,
                 // Determine the winner or draw from the charge comparison result.
                 if (chargeResult == 1)
                 {
+                    human.addPoint();
                     cout << "Human wins by charge comparison!" << endl;
                 }
                 else if (chargeResult == -1)
                 {
+                    computer.addPoint();
                     cout << "Computer wins by charge comparison!" << endl;
                 }
                 else
                 {
+                    // Award one point to each player for a final draw.
+                    human.addPoint();
+                    computer.addPoint();
+
                     cout << "A draw! Both cards have equal values and charges." << endl;
                 }
             }
         }
     }
+    // Display the updated scores after round evaluation.
+    display_scores(human, computer);
 
     // Display both hand sizes after playing.
     cout << endl;

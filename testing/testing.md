@@ -411,24 +411,17 @@ The application correctly declared a draw.
 
 ### Test 25 – Odd-Round Charge Comparison
 
-**Test:** Verify that a negative charge wins when both cards 
-have equal adjusted values during an odd round.
+**Test:** Verify that a negative charge wins when both cards have equal adjusted values during an odd round.
 
-**Method:** Visual Studio – Ctrl + F5. Temporarily disable 
-deck shuffling and select the computer's second card to 
-establish reproducible testing conditions. Set the round 
-number to 1 and select card 2.
+**Method:** Visual Studio – Ctrl + F5. Temporarily disable deck shuffling and select the computer's second card to establish reproducible testing conditions.
+Set the round number to 1 and select card 2.
 
 **Result:** PASS
 
-The human played D of Saturn (Negative), while the computer 
-played D of Saturn (Positive). Both numerical values 
-decreased from 4 to 3. Neither player received a planetary 
-bonus because both cards belonged to Saturn.
+The human played D of Saturn (Negative), while the computer played D of Saturn (Positive). Both numerical values decreased from 4 to 3. 
+Neither player received a planetary bonus because both cards belonged to Saturn.
 
-The human correctly won through charge comparison, confirming 
-that negative charges take precedence during odd rounds 
-when adjusted values are equal.
+The human correctly won through charge comparison, confirming that negative charges take precedence during odd rounds when adjusted values are equal.
 
 Replacement cards were dealt successfully.
 
@@ -438,24 +431,103 @@ Replacement cards were dealt successfully.
 
 ### Test 26 – Even-Round Charge Comparison
 
-**Test:** Verify that a positive charge wins when both cards
-have equal adjusted values during an even round.
+**Test:** Verify that a positive charge wins when both cards have equal adjusted values during an even round.
 
-**Method:** Visual Studio – Ctrl + F5. Maintain the controlled
-testing conditions established in Test 25. Temporarily set
-the round number to 2 and select card 2.
+**Method:** Visual Studio – Ctrl + F5. Maintain the controlled testing conditions established in Test 25. Temporarily set the round number to 2 and select card 2.
 
 **Result:** PASS
 
-The human played D of Saturn (Negative), while the computer
-played D of Saturn (Positive). Both numerical values
-increased from 4 to 5. Neither player received a planetary
-bonus because both cards belonged to Saturn.
+The human played D of Saturn (Negative), while the computer played D of Saturn (Positive).
+Both numerical valuesincreased from 4 to 5. Neither player received a planetary bonus because both cards belonged to Saturn.
 
-The computer correctly won through charge comparison,
-confirming that positive charges take precedence during
-even rounds when adjusted values are equal.
+The computer correctly won through charge comparison, confirming that positive charges take precedence during even rounds when adjusted values are equal.
 
 Replacement cards were dealt successfully.
 
 ![Even-round charge comparison](evidence/TC-026-even-round-charge-comparison.png)
+
+## Score Management – 29/12/2026
+
+### Test 27 – Computer Victory Scoring
+
+**Test:** Verify that the computer receives one point after winning a round.
+
+**Method:** Visual Studio – Ctrl + F5. Select card 3 and inspect the round outcome and scoreboard.
+
+**Result:** PASS
+
+The computer achieved a final adjusted value of 5 against the human player's value of 4. The computer received one point, while the human player's score remained zero.
+
+![Computer victory scoring](evidence/TC-027-computer-victory-scoring.png)
+
+---
+
+### Test 28 – Human Victory Scoring
+
+**Test:** Verify that the human player receives one point after winning a round.
+
+**Method:** Visual Studio – Ctrl + F5. Select card 4 and inspect the round outcome and scoreboard.
+
+**Result:** PASS
+
+The human achieved a final adjusted value of 6 against the computer's value of 1. The human received one point, while the computer's score remained zero.
+
+![Human victory scoring](evidence/TC-028-human-victory-scoring.png)
+
+---
+
+### Test 29 – Automatic Victory Scoring
+
+**Test:** Verify correct point allocation when one card falls outside the permitted range.
+
+**Method:** Visual Studio – Ctrl + F5. Select a card with the letter A during Round 1.
+
+**Result:** PASS
+
+The human's adjusted value decreased to zero, while the computer's adjusted value was 4. The computer automatically won and received one point. Further comparison stages were correctly skipped.
+
+![Automatic victory scoring](evidence/TC-029-automatic-victory-scoring.png)
+
+---
+
+### Test 30 – Automatic Draw Scoring
+
+**Test:** Verify that neither player receives a point when both adjusted values fall outside the permitted range.
+
+**Method:** Controlled manual testing. Temporarily disable shuffling, set the computer's card index to 4 and select card 5 during Round 1.
+
+**Result:** PASS
+
+Both players played A of Saturn with opposite charges. Both adjusted values decreased to zero, resulting in an automatic draw. Neither player received a point.
+
+![Automatic draw scoring](evidence/TC-030-automatic-draw-scoring.png)
+
+---
+
+### Test 31 – Charge-Based Victory Scoring
+
+**Test:** Verify that the winner of a charge comparison receives one point.
+
+**Method:** Controlled manual testing. Keep shuffling disabled, set the computer's card index to 1 and select card 2 during Round 1.
+
+**Result:** PASS
+
+Both players played D of Saturn with opposite charges. Their final adjusted values were equal at 3. The human's negative charge correctly determined the winner, resulting in scores of 1 and 0.
+
+![Charge-based victory scoring](evidence/TC-031-charge-victory-scoring.png)
+
+---
+
+### Test 32 – Identical-Charge Draw Scoring
+
+**Test:** Verify that both players receive one point when their final adjusted values and charges are identical.
+
+**Method:** Controlled manual testing using predetermined cards. Temporarily modify the computer's hand and select card 1 during Round 1.
+
+**Result:** PASS
+
+The human played E of Saturn (Negative), while the computer played D of Jupiter (Negative). Following planetary comparison, both final adjusted values were 4.
+Both players correctly received one point.
+The initial available deck contained 37 cards due to the temporary controlled testing preparation. Normal gameplay was restored following testing.
+
+![Identical-charge draw scoring](evidence/TC-032-identical-charge-draw-scoring.png)

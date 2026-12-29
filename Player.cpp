@@ -4,7 +4,7 @@ using namespace std;
 
 /**
  * @brief Creates a player with an initial score of zero.
- * @param palyerName Name of the player.
+ * @param playerName Name of the player.
  */
 Player::Player(string playerName)
 {
@@ -21,8 +21,13 @@ string Player::getName() const
 	return name;
 }
 
+int Player::getScore() const
+{
+	return score;
+}
+
 /**
-* @brief Increase the playesr' score by one point.
+* @brief Increases the playesr' score by one point.
 */
 void Player::addPoint()
 {
@@ -30,7 +35,7 @@ void Player::addPoint()
 }
 
 /**
- * @brief Adds a card to the palyer's hand.
+ * @brief Returns the number of cards in the player's hand.
  * @return The number of cards held by the player.
  */
 int Player::getHandSize() const
