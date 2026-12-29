@@ -538,3 +538,51 @@ However, gameplay coordination and console interaction remain combined within fl
 Score allocation, multiple-round gameplay and tactical computer decisions remain pending.
 
 See Tests 17–26 in [Testing Documentation](../testing/testing.md).
+
+## 9. Modularity Refactoring – 28/12/2026
+
+### Problem Analysis
+
+The flux_cards.cpp file contains gameplay coordination, card dealing, console interaction and round management.
+Combining these responsibilities increases complexity and reduces maintainability.
+
+### ADR-012 – Separation of Gameplay Responsibilities
+
+**Alternatives considered:**
+
+- Retain the existing function-based organisation in flux_cards.cpp.
+- Introduce dedicated modules for gameplay and console interaction.
+
+**Decision:**
+
+Introduce a Game class and a separate ConsoleUI module.
+
+**Justification:**
+
+Separating responsibilities improves modularity, encapsulation, readability and maintainability while reducing the complexity of the main source file.
+
+### Implementation
+
+The display_hand(), display_card() and select_card() functions were transferred into ConsoleUI.h and ConsoleUI.cpp.
+The Game class was introduced through Game.h and Game.cpp, encapsulating gameplay initialisation, card dealing and round management.
+Private access modifiers restrict access to internal gameplay methods, while the public start() method provides a controlled entry point.
+
+The main source file was simplified to:
+
+```cpp
+int main()
+{
+    Game game;
+    game.start();
+
+    return 0;
+}
+```
+
+Existing gameplay logic, game rules and memory ownership arrangements were preserved. Doxygen documentation and explanatory comments were added.
+
+### Evaluation
+
+The revised architecture improves modularity, encapsulation and separation of concerns. 
+Reducing main() to a minimal entry point simplifies application organisation and future development.
+However, some gameplay-related console output remains within the Game class, and the additional modules introduce more dependencies between source files.
