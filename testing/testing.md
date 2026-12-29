@@ -577,3 +577,41 @@ The application completed exactly three rounds and correctly announced the human
 and 34 cards remained available in the deck.
 
 ![Game termination and overall winner](evidence/TC-035-game-termination-and-overall-winner.png)
+
+## Discard Pile Management and Card Recycling – 29/12/2026
+
+### Test 36 – Discard Pile Management
+
+**Test:** Verify that played cards are transferred to the discard pile and that replacement cards maintain both players' hand sizes.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5).Complete three rounds and inspect the available deck size, discard pile size and player hand sizes.
+
+**Result:** PASS
+
+The discard pile increased from 2 to 4 and then 6 cardsacross three rounds. The available deck decreased from 38 to 36 and then 34 cards.
+
+Both players retained five cards after each round. All 50 cards were accounted for across the deck, discard pile and player hands.
+
+![Discard pile management](evidence/TC-036-discard-pile-management.png)
+
+---
+
+### Test 37 – Automatic Card Recycling
+
+**Test:** Verify that discarded cards are automatically recycled when the available deck is exhausted, allowing gameplay to continue beyond 20 rounds.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5). Select 21 rounds and play the first available card in each round.
+
+**Result:** PASS
+
+After Round 20, the available deck contained zero cards, while the discard pile contained 40 cards. Both players retained five cards.
+
+The application automatically recycled the discarded cards and displayed a confirmation message.
+
+![Deck exhaustion and recycling](evidence/TC-037-card-recycling-before.png)
+
+Round 21 completed successfully. The available deck contained 38 cards, the discard pile contained 2 cards, and both players retained five cards.
+
+All 50 cards were accounted for. The computer was correctly announced as the overall winner with a final score of 13–9.
+
+![Successful card recycling](evidence/TC-037-card-recycling-after.png)
