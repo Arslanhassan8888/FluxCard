@@ -53,9 +53,10 @@ Deck::~Deck()
         delete card;
     }
 
-    // Remove stored pointers from both vectors.
+    // Remove stored pointers from all three vectors.
     ownedCards.clear();
     cards.clear();
+    discardedCards.clear();
 }
 
 /**
@@ -115,4 +116,46 @@ Card* Deck::drawCard()
     cards.pop_back();
 
     return card;
+}
+
+/**
+ * @brief Adds a valid played card to the discard pile.
+ */
+void Deck::discardCard(Card* card)
+{ 
+    // Reject null pointers.
+    if (card == nullptr)
+    {
+        return;
+    }
+    // Verify that the card belongs to the deck.
+    if (find(ownedCards.begin(), ownedCards.end(), card)
+        == ownedCards.end())
+    {
+        return;
+    }
+
+    // Prevent discarding a card that is still available.
+    if (find(cards.begin(), cards.end(), card) != cards.end())
+    {
+        return;
+    }
+
+    // Prevent duplicate entries in the discard pile.
+    if (find(discardedCards.begin(), discardedCards.end(), card)
+        != discardedCards.end())
+    {
+        return;
+    }
+
+    // Store the pointer without transferring memory ownership.
+    discardedCards.push_back(card);
+}
+
+/**
+ * @brief Returns the current discard pile size.
+ */
+int Deck::getDiscardSize() const
+{
+    return static_cast<int>(discardedCards.size());
 }

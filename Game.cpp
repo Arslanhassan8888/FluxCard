@@ -257,6 +257,10 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     cout << "Computer cards after playing: "
         << computer.getHandSize() << endl;
 
+    // Transfer both played cards to the discard pile.
+    flux_deck.discardCard(human_card);
+    flux_deck.discardCard(computer_card);
+
     // Draw one replacement card for each player.
     human.addCard(flux_deck.drawCard());
     computer.addCard(flux_deck.drawCard());
@@ -273,6 +277,9 @@ bool Game::play_game(Deck& flux_deck, Player& human,
 
     cout << "Remaining cards: "
         << flux_deck.getSize() << endl;
+
+    cout << "Discarded cards: "
+        << flux_deck.getDiscardSize() << endl;
 
     // Display the human player's updated hand.
     display_hand(human);

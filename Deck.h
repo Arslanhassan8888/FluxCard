@@ -16,6 +16,8 @@ private:
     // Stores pointers to cards currently available for drawing.
     std::vector<Card*> cards;
 
+    // Stores pointers to cards that have already been played.
+    std::vector<Card*> discardedCards;
 public:
     /**
      * @brief Creates a complete deck of 50 unique cards.
@@ -54,4 +56,17 @@ public:
     * @return A card pointer, or nullptr if the deck is empty.
     */
     Card* drawCard();
+
+    /**
+     * @brief Transfers a played card into the discard pile.
+     * @param card Pointer to the played card.
+     * @pre The card must have been removed from the player's hand.
+     */
+    void discardCard(Card* card);
+
+    /**
+     * @brief Returns the number of discarded cards.
+     * @return The current discard pile size.
+     */
+    int getDiscardSize() const;
 };
