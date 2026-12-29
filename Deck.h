@@ -69,4 +69,10 @@ public:
      * @return The current discard pile size.
      */
     int getDiscardSize() const;
+
+    /**
+     * @brief Returns discarded cards to the available deck and shuffles them.
+     * @return True if cards were recycled, or false if the discard pile is empty.
+     */
+    bool recycleDiscardedCards();
 };

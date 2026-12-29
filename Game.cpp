@@ -33,9 +33,9 @@ void Game::start()
     cout << "Remaining cards: "
         << flux_deck.getSize() << endl;
 
-    // Calculate the maximum rounds based on available replacement cards.
-    int maxRounds = flux_deck.getSize() / 2;
-    // Request the desired number of rounds.
+    // Establish a practical round limit supported by card recycling.
+    const int maxRounds = 100;
+    // Request the number of rounds from the human player.
     int totalRounds = select_round_count(maxRounds);
     // Terminate if round selection is unavailable.
     if (totalRounds == -1)
@@ -98,11 +98,18 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         return false;
     }
 
-    // Check whether enough replacement cards are available.
+    // Recycle discarded cards when insufficient replacement cards remain.
     if (flux_deck.getSize() < 2)
     {
-        cout << "Not enough replacement cards." << endl;
-        return false;
+        // Terminate gameplay if recycling cannot provide enough cards.
+        if (!flux_deck.recycleDiscardedCards() ||
+            flux_deck.getSize() < 2)
+        {
+            cout << "Not enough replacement cards." << endl;
+            return false;
+        }
+
+        cout << "Discarded cards recycled and deck shuffled." << endl;
     }
 
     // Display the current round number.

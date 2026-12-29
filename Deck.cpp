@@ -159,3 +159,32 @@ int Deck::getDiscardSize() const
 {
     return static_cast<int>(discardedCards.size());
 }
+
+/**
+ * @brief Recycles discarded cards without creating new Card objects.
+ * @return True if recycling succeeds, or false if no discarded cards exist.
+ */
+bool Deck::recycleDiscardedCards()
+{
+    // Check whether discarded cards are available for recycling.
+    if (discardedCards.empty())
+    {
+        return false;
+    }
+
+    // Transfer discarded card pointers back into the available deck.
+    cards.insert(
+        cards.end(),
+        discardedCards.begin(),
+        discardedCards.end()
+    );
+
+    // Clear the discard pile without deleting the Card objects.
+    discardedCards.clear();
+
+    // Randomise the order of the available cards.
+    shuffleCards();
+
+    // Indicate that recycling completed successfully.
+    return true;
+}
