@@ -531,3 +531,49 @@ Both players correctly received one point.
 The initial available deck contained 37 cards due to the temporary controlled testing preparation. Normal gameplay was restored following testing.
 
 ![Identical-charge draw scoring](evidence/TC-032-identical-charge-draw-scoring.png)
+
+## Multiple-Round Gameplay and Game Termination – 29/12/2026
+
+### Test 33 – Multiple-Round Gameplay and Cumulative Scoring
+
+**Test:** Verify automatic round progression and cumulative scoring.
+
+**Method:** Visual Studio – Ctrl + F5. Complete two consecutive rounds and inspect the round numbers, scores and deck size.
+
+**Result:** PASS
+
+The application automatically progressed through consecutive rounds and correctly applied odd and even round adjustments.
+Scores progressed from 0–1 to 1–1, while the available deck decreased from 40 to 36 cards.
+
+![Round 1 gameplay](evidence/TC-033-multiple-round-gameplay-1.png)
+
+![Round 2 gameplay](evidence/TC-033-multiple-round-gameplay-2.png)
+
+---
+
+### Test 34 – Round Count Validation
+
+**Test:** Verify that invalid round counts are rejected and valid selections are accepted.
+
+**Method:** Visual Studio – Ctrl + F5. Enter 0, 21, abc and 3.
+
+**Result:** PASS
+
+The application correctly rejected out-of-range values and non-numerical input. Entering 3 successfully started the game.
+
+![Round count validation](evidence/TC-034-round-count-validation.png)
+
+---
+
+### Test 35 – Game Termination and Overall Winner
+
+**Test:** Verify automatic game termination and overall winner determination based on cumulative scores.
+
+**Method:** Visual Studio – Ctrl + F5. Select three rounds, complete the game and inspect the final scores.
+
+**Result:** PASS
+
+The application completed exactly three rounds and correctly announced the human player as the overall winner with a score of 2–1. Both players retained five cards,
+and 34 cards remained available in the deck.
+
+![Game termination and overall winner](evidence/TC-035-game-termination-and-overall-winner.png)
