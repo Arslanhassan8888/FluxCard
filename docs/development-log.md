@@ -747,3 +747,60 @@ This provides evidence that the existing ownership and destructor implementation
 The diagnostic code was removed after verification to preserve the original application structure.
 
 See Test 38 in [Testing Documentation](../testing/testing.md).
+
+## 12. Score-Based Game Termination – 30/12/2026
+
+### Problem Analysis
+
+The existing implementation requires the human player to select the number of rounds before gameplay begins. This introduces an additional interaction and may result in an overall draw.
+A score-based winning condition was considered to provide a clearer competitive objective.
+
+### ADR-016 – Score-Based Winning Condition
+
+**Alternatives considered:**
+
+- Retain the configurable number of rounds.
+- Use a fixed number of rounds.
+- Continue gameplay until a player achieves a winning score.
+
+**Decision:**
+
+Introduce a winning score of 10 points and continue gameplay when both players have equal scores.
+
+**Justification:**
+
+A score-based condition removes unnecessary initial input, provides a clear gameplay objective and ensures that a completed game has an overall winner.
+The original game specification does not define a winning score. Therefore, the ten-point target represents an additional gameplay enhancement.
+
+### Implementation
+
+The maximum round limit and round-count selection functionality were removed. A constant winningScore was introduced in Game::start().
+
+**Before:**
+
+```cpp
+while (roundNumber <= totalRounds)
+```
+
+**After:**
+
+```cpp
+const int winningScore = 10;
+
+while ((human.getScore() < winningScore &&
+    computer.getScore() < winningScore) ||
+    human.getScore() == computer.getScore())
+```
+
+The updated loop continues while both scores remain below the winning target or the players have equal scores.
+The select_round_count() function was removed from the ConsoleUI module because it was no longer required.
+Existing scoring, card recycling and round evaluation functionality were preserved.
+
+### Evaluation
+
+The revised termination strategy simplifies the initial user interaction and provides a clearer competitive objective.
+Manual testing confirmed that the application automatically terminated when the computer reached 10 points with a higher score than the human player.
+However, the total number of rounds is no longer predictable, and tied scores at or above the winning target may extend gameplay. This scenario requires further boundary testing.
+A voluntary quit option is planned as part of the final user interface improvements.
+
+See Test 39 in [Testing Documentation](../testing/testing.md).
