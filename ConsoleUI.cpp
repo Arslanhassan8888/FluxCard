@@ -87,39 +87,3 @@ void display_scores(const Player& human, const Player& computer)
         << computer.getScore() << endl;
 }
 
-/**
- * @brief Validates the selected number of rounds.
- */
-int select_round_count(int maxRounds)
-{
-    // Check whether at least one round can be played.
-    if (maxRounds < 1)
-    {
-        return -1;
-    }
-
-    string choice;
-
-    // Continue requesting input until a valid selection is entered.
-    while (true)
-    {
-        cout << "Enter number of rounds (1-"
-            << maxRounds << "): ";
-
-        if (!getline(cin, choice))
-        {
-            return -1;
-        }
-
-        // Compare the input against the permitted round numbers.
-        for (int i = 1; i <= maxRounds; i++)
-        {
-            if (choice == to_string(i))
-            {
-                return i;
-            }
-        }
-
-        cout << "Invalid number of rounds. Please try again." << endl;
-    }
-}

@@ -1,3 +1,4 @@
+
 #include "Game.h"
 #include "GameRules.h"
 #include "ConsoleUI.h"
@@ -33,53 +34,41 @@ void Game::start()
     cout << "Remaining cards: "
         << flux_deck.getSize() << endl;
 
-    // Establish a practical round limit supported by card recycling.
-    const int maxRounds = 100;
-    // Request the number of rounds from the human player.
-    int totalRounds = select_round_count(maxRounds);
-    // Terminate if round selection is unavailable.
-    if (totalRounds == -1)
-    {
-        return;
-    }
+    const int winningScore = 10;
 
-    // Initialise the round counter.
+    cout << endl;
+    cout << "First player to reach " << winningScore
+        << " points with the lead wins!" << endl;
+
     int roundNumber = 1;
-    // Continue gameplay until the selected number of rounds is completed.
-    while (roundNumber <= totalRounds)
+
+    while ((human.getScore() < winningScore &&
+        computer.getScore() < winningScore) ||
+        human.getScore() == computer.getScore())
     {
-        // Terminate gameplay if the current round cannot be completed.
         if (!play_game(flux_deck, human, computer, roundNumber))
         {
-            cout << "Game ended before all rounds were completed." << endl;
+            cout << "Game ended before a winner was determined." << endl;
             return;
         }
 
-        // Advance to the next round.
         roundNumber++;
     }
 
-    // Announce game completion and display the final scores.
     cout << endl;
     cout << "Game over!" << endl;
 
     display_scores(human, computer);
 
-    // Compare cumulative scores to determine the overall outcome.
     if (human.getScore() > computer.getScore())
     {
         cout << "Human wins the game!" << endl;
     }
-    else if (computer.getScore() > human.getScore())
+    else
     {
         cout << "Computer wins the game!" << endl;
     }
-    else
-    {
-        cout << "The game ends in a draw!" << endl;
-    }
 }
-
 /**
  * @brief Manages a single round between the human and computer.
  * @param flux_deck Reference to the deck.

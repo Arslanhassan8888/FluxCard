@@ -28,10 +28,3 @@ void display_card(const Card& card);
  * @param computer Constant reference to the computer player.
  */
 void display_scores(const Player& human, const Player& computer);
-
-/**
- * @brief Requests and validates the number of rounds.
- * @param maxRounds Maximum permitted number of rounds.
- * @return The selected number of rounds, or -1 if selection is unavailable.
- */
-int select_round_count(int maxRounds);
