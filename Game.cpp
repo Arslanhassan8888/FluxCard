@@ -2,12 +2,13 @@
 #include "Game.h"
 #include "GameRules.h"
 #include "ConsoleUI.h"
+#include "ComputerAI.h"
 #include <iostream>
 
 using namespace std;
 
 /**
- * @brief Initialises the game and starts gameplay.
+ * @brief Initialises gameplay and continues until a player achieves the winning score with a higher score than the opponent.
  */
 void Game::start()
 {
@@ -34,32 +35,40 @@ void Game::start()
     cout << "Remaining cards: "
         << flux_deck.getSize() << endl;
 
+    // Establish the score required to win the game.
     const int winningScore = 10;
 
+    // Display the winning condition.
     cout << endl;
     cout << "First player to reach " << winningScore
         << " points with the lead wins!" << endl;
 
+    // Initialise the round counter.
     int roundNumber = 1;
 
+    // Continue while both scores are below the target or remain equal.
     while ((human.getScore() < winningScore &&
         computer.getScore() < winningScore) ||
         human.getScore() == computer.getScore())
     {
+        // Terminate gameplay if the current round cannot be completed.
         if (!play_game(flux_deck, human, computer, roundNumber))
         {
             cout << "Game ended before a winner was determined." << endl;
             return;
         }
 
+        // Advance to the next round.
         roundNumber++;
     }
 
+    // Announce game completion and display the final scores.
     cout << endl;
     cout << "Game over!" << endl;
 
     display_scores(human, computer);
 
+    // Determine the overall winner using cumulative scores.
     if (human.getScore() > computer.getScore())
     {
         cout << "Human wins the game!" << endl;
@@ -117,11 +126,21 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         return false;
     }
 
-    // Remove the selected card from the human player's hand.
-    Card* human_card = human.playCard(selectedIndex);
+    // Select a computer card using the tactical algorithm.
+    int computerIndex = select_computer_card(computer, roundNumber);
 
-    // Select the computer's first available card.
-    Card* computer_card = computer.playCard(0);
+    // Terminate the round if computer card selection is unavailable.
+    if (computerIndex == -1)
+    {
+        cout << "Computer has no available cards." << endl;
+        return false;
+    }
+
+    // Remove the selected cards from both players' hands.
+    Card* human_card = human.playCard(selectedIndex);
+    Card* computer_card = computer.playCard(computerIndex);
+
+
 
     // Display both played cards.
     cout << endl;

@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Card.cpp" />
+    <ClCompile Include="ComputerAI.cpp" />
     <ClCompile Include="ConsoleUI.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameRules.cpp" />
@@ -149,6 +150,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Card.h" />
+    <ClInclude Include="ComputerAI.h" />
     <ClInclude Include="ConsoleUI.h" />
     <ClInclude Include="Deck.h" />
     <ClInclude Include="Game.h" />
