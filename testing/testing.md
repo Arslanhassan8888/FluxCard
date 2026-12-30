@@ -651,3 +651,51 @@ All 50 cards were accounted for.
 The continuation of gameplay when both scores reach or exceed 10 points simultaneously was not exercised in this test.
 
 ![Score-based game termination](evidence/TC-039-score-based-game-termination.png)
+
+## Intelligent Computer Opponent – 30/12/2026
+
+### Test 40 – Tactical Card Selection
+
+**Test:** Verify that the computer selects the highest valid adjusted card value and avoids cards that cause automatic losses.
+
+**Method:** Temporarily display the computer's hand and selected card index during gameplay.
+
+**Result:** PASS
+
+During Round 2, both E cards exceeded the permitted range following the even-round adjustment.
+The computer correctly selected D of Jupiter (Negative), with an adjusted value of 5, instead of either unsuitable E card.
+
+![Tactical card selection](evidence/TC-040-ai-valid-card-selection.png)
+
+---
+
+### Test 41 – Odd-Round Charge Preference
+
+**Test:** Verify that the computer prefers a negative charge when the highest valid adjusted card values are equal during an odd round.
+
+**Method:** Inspect the computer's available cards and selected card during Round 3.
+
+**Result:** PASS
+
+The computer held E of Jupiter (Positive) and E of Saturn (Negative), both with an adjusted value of 4.
+
+The algorithm correctly selected E of Saturn (Negative), demonstrating the expected odd-round charge preference.
+
+![Odd-round charge preference](evidence/TC-041-ai-charge-preference.png)
+
+---
+
+### Test 42 – AI Boundary Testing
+
+**Test:** Verify positive charge preference during even rounds and fallback selection when all available cards cause automatic losses.
+
+**Method:** Temporarily replace the main function with controlled test cases using predefined Card objects and Player hands.
+
+**Result:** PASS
+
+The even-round test correctly selected the positive D card instead of the negative D card.
+The fallback test correctly selected the first available card when all cards were unsuitable.
+Both controlled tests passed, and the application terminated successfully with exit code 0.
+The temporary testing code and diagnostic output were removed following verification.
+
+![AI boundary testing](evidence/TC-042-ai-boundary-testing.png)
