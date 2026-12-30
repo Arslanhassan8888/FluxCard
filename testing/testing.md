@@ -633,3 +633,21 @@ No outstanding memory allocations were detected during the tested scenario.
 The temporary diagnostic code was removed following verification.
 
 ![Memory management verification](evidence/TC-038-memory-management-verification.png)
+
+## Score-Based Game Termination – 30/12/2026
+
+### Test 39 – Score-Based Game Termination
+
+**Test:** Verify that gameplay continues automatically until a player reaches the winning score of 10 points with a higher score than the opponent.
+
+**Method:** Execute the application using Visual Studio (Ctrl + F5) and complete the game without selecting a predetermined number of rounds.
+
+**Result:** PASS
+
+The application started without requesting the number of rounds. Gameplay continued until the computer reached 10 points, while the human player accumulated 5 points.
+The computer was correctly announced as the overall winner, and the application terminated successfully with exit code 0.
+Both players retained five cards, with 10 cards remaining in the available deck and 30 cards in the discard pile.
+All 50 cards were accounted for.
+The continuation of gameplay when both scores reach or exceed 10 points simultaneously was not exercised in this test.
+
+![Score-based game termination](evidence/TC-039-score-based-game-termination.png)
