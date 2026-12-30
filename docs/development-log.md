@@ -734,7 +734,16 @@ A 21-round test successfully exhausted the available deck, triggered automatic r
 All 50 cards were accounted for at the observed checkpoints.
 
 The additional vector introduces a small pointer-storage overhead but avoids allocating new Card objects during recycling. The Deck remains responsible for deleting its owned objects.
-
 The gameplay tests confirm correct card-count management and successful recycling. However, independent memory leak verification remains outstanding.
 
 See Tests 36–37 in [Testing Documentation](../testing/testing.md).
+
+### Memory Management Verification – 29/12/2026
+
+Dynamic memory deallocation was verified using the Visual C++ CRT debug heap and the _CrtDumpMemoryLeaks() function.
+A three-round game was completed successfully, and no outstanding memory allocations were detected after game termination.
+
+This provides evidence that the existing ownership and destructor implementation releases allocated memory during the tested normal execution scenario.
+The diagnostic code was removed after verification to preserve the original application structure.
+
+See Test 38 in [Testing Documentation](../testing/testing.md).
