@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include "Player.h"
 #include "Card.h"
 
@@ -28,3 +29,14 @@ void display_card(const Card& card);
  * @param computer Constant reference to the computer player.
  */
 void display_scores(const Player& human, const Player& computer);
+
+/**
+ * @brief Displays the Flux Deck welcome screen.
+ */
+void display_welcome();
+
+/**
+ * @brief Requests and validates the player's name.
+ * @return The validated name, or an empty string if input fails.
+ */
+std::string get_player_name();

@@ -4,6 +4,7 @@
 #include "ConsoleUI.h"
 #include "ComputerAI.h"
 #include <iostream>
+#include <string>
 
 using namespace std;
 
@@ -12,11 +13,29 @@ using namespace std;
  */
 void Game::start()
 {
+    // Display the application welcome screen.
+    display_welcome();
+
+    // Request and validate the player's name.
+    string playerName = get_player_name();
+
+    // Terminate initialisation if name input is unavailable.
+    if (playerName.empty())
+    {
+        return;
+    }
+
+    // Display a personalised greeting.
+    cout << endl;
+    cout << "Welcome, " << playerName << "!" << endl;
+    cout << "Can you defeat the computer?" << endl;
+    cout << endl;
+
     // Create a complete deck of 50 unique cards.
     Deck flux_deck;
 
     // Create the human and computer players.
-    Player human("Human");
+    Player human(playerName);
     Player computer("Computer");
 
     // Shuffle the deck before dealing.
@@ -71,7 +90,7 @@ void Game::start()
     // Determine the overall winner using cumulative scores.
     if (human.getScore() > computer.getScore())
     {
-        cout << "Human wins the game!" << endl;
+        cout << human.getName() << " wins the game!" << endl;
     }
     else
     {
@@ -145,7 +164,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     // Display both played cards.
     cout << endl;
 
-    cout << "Human played: ";
+    cout << human.getName() << " played: ";
     display_card(*human_card);
 
     cout << "Computer played: ";
@@ -169,7 +188,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         cout << endl;
         cout << "Stage 1 - Round adjustment" << endl;
 
-        cout << "Human adjusted value: " << human_value << endl;
+        cout << human.getName() << " adjusted value: " << human_value << endl;
         cout << "Computer adjusted value: " << computer_value << endl;
 
         // Check whether either adjusted value is outside the permitted range.
@@ -190,7 +209,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         else if (computerOutsideRange)
         {
             human.addPoint();
-            cout << "Human wins automatically!" << endl;
+            cout << human.getName() << " wins automatically!" << endl;
         }
         else
         {
@@ -208,10 +227,10 @@ bool Game::play_game(Deck& flux_deck, Player& human,
             cout << endl;
             cout << "Stage 2 - Planetary comparison" << endl;
 
-            cout << "Human planetary bonus: +" << humanBonus << endl;
+            cout << human.getName() << " planetary bonus: +" << humanBonus << endl;
             cout << "Computer planetary bonus: +" << computerBonus << endl;
 
-            cout << "Human adjusted value: " << human_value << endl;
+            cout << human.getName() << " adjusted value: " << human_value << endl;
             cout << "Computer adjusted value: " << computer_value << endl;
 
             cout << endl;
@@ -226,7 +245,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
             else if (human_value > computer_value)
             {
                 human.addPoint();
-                cout << "Human wins!" << endl;
+                cout << human.getName() << " wins!" << endl;
             }
             else
             {
@@ -242,7 +261,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
                 if (chargeResult == 1)
                 {
                     human.addPoint();
-                    cout << "Human wins by charge comparison!" << endl;
+                    cout << human.getName() << " wins by charge comparison!" << endl;
                 }
                 else if (chargeResult == -1)
                 {
@@ -266,7 +285,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     // Display both hand sizes after playing.
     cout << endl;
 
-    cout << "Human cards after playing: "
+    cout << human.getName() << " cards after playing: "
         << human.getHandSize() << endl;
 
     cout << "Computer cards after playing: "
@@ -284,7 +303,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     cout << endl;
     cout << "Replacement cards dealt." << endl;
 
-    cout << "Human cards: "
+    cout << human.getName() << " cards: "
         << human.getHandSize() << endl;
 
     cout << "Computer cards: "

@@ -87,3 +87,57 @@ void display_scores(const Player& human, const Player& computer)
         << computer.getScore() << endl;
 }
 
+/**
+ * @brief Displays the Flux Deck title and welcome screen.
+ */
+void display_welcome()
+{
+    cout << endl;
+    cout << "     [ A + ] [ D - ] [ E + ]" << endl;
+    cout << endl;
+    cout << "       F L U X   D E C K" << endl;
+    cout << endl;
+    cout << "    A Tactical Planetary Game" << endl;
+    cout << endl;
+}
+
+/**
+ * @brief Requests and validates the player's name.
+ * @return The validated name, or an empty string if input fails.
+ */
+string get_player_name()
+{
+    string playerName;
+
+    // Continue requesting input until a valid name is entered.
+    while (true)
+    {
+        cout << "Enter your name: ";
+
+        // Handle unavailable input.
+        if (!getline(cin, playerName))
+        {
+            return "";
+        }
+
+        // Locate the first character that is not whitespace.
+        string::size_type first =
+            playerName.find_first_not_of(" \t");
+
+        // Reject empty names or names containing only spaces or tabs.
+        if (first == string::npos)
+        {
+            cout << "Please enter a valid name." << endl;
+            continue;
+        }
+
+        // Locate the last character that is not whitespace.
+        string::size_type last =
+            playerName.find_last_not_of(" \t");
+
+        // Remove leading and trailing spaces and tabs.
+        playerName = playerName.substr(first, last - first + 1);
+
+        return playerName;
+    }
+}
