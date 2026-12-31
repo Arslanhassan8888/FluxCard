@@ -142,15 +142,8 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     Card* computer_card = computer.playCard(computerIndex);
 
 
-
-    // Display both played cards.
-    cout << endl;
-
-    cout << human.getName() << " played: ";
-    display_card(*human_card);
-
-    cout << "Computer played: ";
-    display_card(*computer_card);
+    // Display both played cards side by side.
+    display_played_cards(human, *human_card, *computer_card);
 
     // Convert the original card letters into numerical values.
     int computer_value = get_card_value(computer_card->getValue());

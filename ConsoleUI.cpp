@@ -334,6 +334,63 @@ void display_card(const Card& card)
     cout << card.getValue()
         << " of " << card.getSuit() << " (" << (card.getCharge() ? "Positive" : "Negative") << ")" << endl;
 }
+
+/**
+ * @brief Displays tactical information for the current round.
+ * @param roundNumber Current round number.
+ */
+void display_played_cards(const Player& human,
+    const Card& humanCard, const Card& computerCard)
+{
+    // Reuse the existing card rendering function.
+    vector<string> humanRows = build_card_rows(humanCard);
+    vector<string> computerRows = build_card_rows(computerCard);
+
+    // Determine the display width required by the player's name.
+    const size_t cardWidth = CARD_WIDTH + 2;
+    size_t columnWidth = cardWidth;
+
+    if (human.getName().length() > columnWidth)
+    {
+        columnWidth = human.getName().length();
+    }
+
+    // Calculate padding to keep the card horizontally centred.
+    size_t leftPadding = (columnWidth - cardWidth) / 2;
+    size_t rightPadding = columnWidth - cardWidth - leftPadding;
+
+    cout << endl;
+    display_heading("Played cards");
+    cout << endl;
+
+    cout << colour_text(
+        centre_text(human.getName(), columnWidth), UI_CYAN);
+
+    cout << "        ";
+
+    cout << colour_text(
+        centre_text("Computer", cardWidth), UI_PURPLE) << endl;
+
+    // Display corresponding rows of both played cards.
+    for (size_t row = 0; row < humanRows.size(); row++)
+    {
+        cout << string(leftPadding, ' ')
+            << humanRows[row]
+            << string(rightPadding, ' ');
+
+        if (row == 3)
+        {
+            cout << colour_text("   VS   ", UI_GREY);
+        }
+        else
+        {
+            cout << "        ";
+        }
+
+        cout << computerRows[row] << endl;
+    }
+}
+
 /**
  * @brief Displays the current scores horizontally.
  * @param human Constant reference to the human player.
@@ -355,11 +412,12 @@ void display_scores(const Player& human, const Player& computer)
 }
 
 /**
- * @brief Displays tactical information for the current round.
- * @param roundNumber Current round number.
+ * @brief Displays both played cards side by side.
+ * @param human Constant reference to the human player.
+ * @param humanCard Card selected by the human player.
+ * @param computerCard Card selected by the computer player.
  */
-void display_round_info(int roundNumber,
-    const Player& human, const Player& computer)
+void display_round_info(int roundNumber)
 {
     // Determine whether the current round is odd or even.
     bool evenRound = roundNumber % 2 == 0;

@@ -50,11 +50,12 @@ void display_greeting(const std::string& playerName,
     int winningScore);
 
 /**
- * @brief Displays tactical information for the current round.
- * @param roundNumber Current round number.
+ * @brief Displays both played cards side by side.
+ * @param human Constant reference to the human player.
+ * @param humanCard Card selected by the human player.
+ * @param computerCard Card selected by the computer player.
  */
-void display_round_info(int roundNumber,
-    const Player& human, const Player& computer);
+void display_round_info(int roundNumber);
 
 /**
  * @brief Displays a stage heading in cyan.
@@ -79,3 +80,10 @@ void display_defeat(const std::string& message);
  * @param message Draw message to display.
  */
 void display_draw(const std::string& message);
+
+/**
+ * @brief Displays tactical information for the current round.
+ * @param roundNumber Current round number.
+ */
+void display_played_cards(const Player& human,
+    const Card& humanCard, const Card& computerCard);
