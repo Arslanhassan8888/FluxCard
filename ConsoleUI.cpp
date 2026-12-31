@@ -13,7 +13,18 @@ using namespace std;
 // Defines the internal width of each displayed card.
 static constexpr size_t CARD_WIDTH = 12;
 
+// Defines reusable colours for the console interface.
+static const string UI_CYAN = "\x1b[38;2;96;213;239m";
+static const string UI_GREEN = "\x1b[38;2;83;219;135m";
+static const string UI_RED = "\x1b[38;2;245;118;118m";
+static const string UI_YELLOW = "\x1b[38;2;234;203;89m";
+static const string UI_PURPLE = "\x1b[38;2;178;154;245m";
+static const string UI_GREY = "\x1b[38;2;170;170;170m";
 
+/**
+ * @brief Enables virtual terminal colour processing on Windows.
+ * @return True if colour support is enabled, otherwise false.
+ */
 static bool enable_console_colours()
 {
 #ifdef _WIN32
@@ -41,6 +52,12 @@ static bool enable_console_colours()
 #endif
 }
 
+/**
+ * @brief Applies an ANSI colour and restores default formatting.
+ * @param text Text to be displayed.
+ * @param colour ANSI colour escape sequence.
+ * @return Coloured text or plain text if colours are unavailable.
+ */
 static string colour_text(const string& text,
     const string& colour)
 {
@@ -55,6 +72,11 @@ static string colour_text(const string& text,
     return colour + text + "\x1b[0m";
 }
 
+/**
+ * @brief Determines the display colour of a planetary suit.
+ * @param planet Name of the planet.
+ * @return Corresponding ANSI colour escape sequence.
+ */
 static string get_planet_colour(const string& planet)
 {
     if (planet == "Mercury")
@@ -85,6 +107,11 @@ static string get_planet_colour(const string& planet)
     return "\x1b[37m";
 }
 
+/**
+ * @brief Determines the display colour of a card's charge.
+ * @param positive True for positive charge, false for negative charge.
+ * @return Green or red ANSI colour escape sequence.
+ */
 static string get_charge_colour(bool positive)
 {
     return positive
@@ -289,10 +316,39 @@ void display_scores(const Player& human, const Player& computer)
 void display_welcome()
 {
     cout << endl;
-    cout << "       F L U X   D E C K" << endl;
+
+    cout << colour_text(
+        "       F L U X   D E C K", UI_CYAN) << endl;
+
     cout << endl;
-    cout << "    A Tactical Planetary Game" << endl;
+
+    cout << colour_text(
+        "    A Tactical Planetary Game", UI_PURPLE) << endl;
+
     cout << endl;
+}
+
+/**
+ * @brief Displays a personalised greeting and the winning condition.
+ * @param playerName Name of the human player.
+ * @param winningScore Minimum score required to win the game.
+ */
+void display_greeting(const string& playerName, int winningScore)
+{
+    cout << endl;
+
+    cout << colour_text(
+        "Welcome, " + playerName + "!", UI_GREEN) << endl;
+
+    cout << colour_text(
+        "Can you defeat the computer?", UI_GREY) << endl;
+
+    cout << endl;
+
+    cout << colour_text(
+        "Reach " + to_string(winningScore)
+        + " points with the lead to win.",
+        UI_YELLOW) << endl;
 }
 
 /**
@@ -306,7 +362,7 @@ string get_player_name()
     // Continue requesting input until a valid name is entered.
     while (true)
     {
-        cout << "Enter your name: ";
+        cout << colour_text("Enter your name: ", UI_YELLOW);
 
         // Handle unavailable input.
         if (!getline(cin, playerName))
@@ -321,7 +377,7 @@ string get_player_name()
         // Reject empty names or names containing only spaces or tabs.
         if (first == string::npos)
         {
-            cout << "Please enter a valid name." << endl;
+            cout << colour_text ("Please enter a valid name.", UI_RED) << endl;
             continue;
         }
 

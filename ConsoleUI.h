@@ -41,5 +41,12 @@ void display_welcome();
  */
 std::string get_player_name();
 
+/**
+ * @brief Displays a personalised greeting and the winning condition.
+ * @param playerName Name of the human player.
+ * @param winningScore Minimum score required to win the game.
+ */
+void display_greeting(const std::string& playerName,
+    int winningScore);
 void display_greeting(const std::string& playerName,
     int winningScore);

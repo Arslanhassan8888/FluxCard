@@ -8,9 +8,10 @@
 
 using namespace std;
 
-/**
- * @brief Initialises gameplay and continues until a player achieves the winning score with a higher score than the opponent.
- */
+ /**
+  * @brief Initialises gameplay and continues until a player
+  * achieves the winning score with a higher score than the opponent.
+  */
 void Game::start()
 {
     // Display the application welcome screen.
@@ -25,11 +26,11 @@ void Game::start()
         return;
     }
 
-    // Display a personalised greeting.
-    cout << endl;
-    cout << "Welcome, " << playerName << "!" << endl;
-    cout << "Can you defeat the computer?" << endl;
-    cout << endl;
+    // Establish the score required to win the game.
+    const int winningScore = 10;
+
+    // Display a personalised greeting and winning condition.
+    display_greeting(playerName, winningScore);
 
     // Create a complete deck of 50 unique cards.
     Deck flux_deck;
@@ -43,14 +44,6 @@ void Game::start()
 
     // Deal five cards to each player.
     deal_cards(flux_deck, human, computer);
-
-    // Establish the score required to win the game.
-    const int winningScore = 10;
-
-    // Display the winning condition.
-    cout << endl;
-    cout << "First player to reach " << winningScore
-        << " points with the lead wins!" << endl;
 
     // Initialise the round counter.
     int roundNumber = 1;
