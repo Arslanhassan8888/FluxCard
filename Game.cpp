@@ -112,9 +112,8 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         cout << "Discarded cards recycled and deck shuffled." << endl;
     }
 
-    // Display the current round number.
-    cout << endl;
-    cout << "Round " << roundNumber << endl;
+    // Display the tactical information for the current round.
+    display_round_info(roundNumber, human, computer);
 
     // Display the human player's hand.
     display_hand(human);

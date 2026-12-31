@@ -320,6 +320,53 @@ void display_scores(const Player& human, const Player& computer)
 }
 
 /**
+ * @brief Displays tactical information for the current round.
+ * @param roundNumber Current round number.
+ * @param human Constant reference to the human player.
+ * @param computer Constant reference to the computer player.
+void display_round_info(int roundNumber,
+    const Player& human, const Player& computer)
+{
+    // Determine whether the current round is odd or even.
+    bool evenRound = roundNumber % 2 == 0;
+
+    // Construct the round heading according to its parity.
+    string roundTitle = "ROUND " + to_string(roundNumber)
+        + (evenRound ? " - EVEN" : " - ODD");
+
+    cout << endl;
+
+    cout << colour_text(roundTitle, UI_CYAN) << endl;
+
+    // Reuse the existing scoreboard.
+    display_scores(human, computer);
+
+    cout << endl;
+
+    // Display the applicable round adjustment.
+    cout << colour_text("Value adjustment: ", UI_GREY);
+
+    cout << colour_text(
+        evenRound ? "+1" : "-1",
+        evenRound ? UI_GREEN : UI_RED) << endl;
+
+    // Display the preferred charge for resolving ties.
+    cout << colour_text("Preferred charge in a tie: ", UI_GREY);
+
+    cout << colour_text(
+        evenRound ? "Positive (+)" : "Negative (-)",
+        evenRound ? UI_GREEN : UI_RED) << endl;
+
+    cout << endl;
+
+    // Warn the player about cards that become invalid after adjustment.
+    cout << colour_text(
+        evenRound
+        ? "Avoid playing E cards during this round."
+        : "Avoid playing A cards during this round.",
+        UI_YELLOW) << endl;
+}
+/**
  * @brief Displays the Flux Deck title and welcome screen.
  */
 void display_welcome()

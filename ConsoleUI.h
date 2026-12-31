@@ -48,5 +48,6 @@ std::string get_player_name();
  */
 void display_greeting(const std::string& playerName,
     int winningScore);
-void display_greeting(const std::string& playerName,
-    int winningScore);
+
+void display_round_info(int roundNumber,
+    const Player& human, const Player& computer);
