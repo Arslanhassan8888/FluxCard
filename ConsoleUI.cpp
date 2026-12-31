@@ -265,7 +265,10 @@ int select_card(const Player& player)
     // Continue asking until a valid number is entered.
     while (true)
     {
-        cout << "Select a card (1-" << player.getHandSize() << "): ";
+        // Display contrasting feedback for invalid card selections.
+        cout << colour_text(
+            "Select a card (1-" + to_string(player.getHandSize()) + "): ",
+            UI_YELLOW);
 
         // Read the complete input and check for input failure.
         if (!getline(cin, choice))
@@ -281,7 +284,8 @@ int select_card(const Player& player)
                 return i; // Return the selected card index.
             }
         }
-        cout << "Invalid selection. Please try again." << endl;
+        cout << colour_text(
+            "Invalid selection. Please try again.", UI_RED) << endl;
     }
 
 }
@@ -296,17 +300,22 @@ void display_card(const Card& card)
         << " of " << card.getSuit() << " (" << (card.getCharge() ? "Positive" : "Negative") << ")" << endl;
 }
 /**
- * @brief Displays the current scoreboard.
+ * @brief Displays the current scores horizontally.
+ * @param human Constant reference to the human player.
+ * @param computer Constant reference to the computer player.
  */
 void display_scores(const Player& human, const Player& computer)
 {
     cout << endl;
-    cout << "Current scores" << endl;
 
-    cout << human.getName() << ": "
-        << human.getScore() << endl;
+    cout << colour_text(
+        human.getName() + ": ", UI_CYAN)
+        << human.getScore();
 
-    cout << computer.getName() << ": "
+    cout << colour_text("    |    ", UI_GREY);
+
+    cout << colour_text(
+        computer.getName() + ": ", UI_PURPLE)
         << computer.getScore() << endl;
 }
 
