@@ -1,8 +1,79 @@
 #include "ConsoleUI.h"
+#include "GameRules.h"
 #include <iostream>
 #include <string>
+#include <vector>
+#include <cctype>
 
 using namespace std;
+
+// Defines the internal width of each displayed card.
+static constexpr size_t CARD_WIDTH = 12;
+
+/**
+ * @brief Centres text within a specified display width.
+ * @param text Text to be centred.
+ * @param width Available character width.
+ * @return The formatted text with appropriate padding.
+ */
+static string centre_text(const string& text, size_t width)
+{
+    if (text.length() >= width)
+    {
+        return text.substr(0, width);
+    }
+
+    size_t leftPadding = (width - text.length()) / 2;
+    size_t rightPadding = width - text.length() - leftPadding;
+
+    return string(leftPadding, ' ') +
+        text + string(rightPadding, ' ');
+}
+
+/**
+ * @brief Constructs the individual text rows of a card.
+ * @param card Constant reference to the card.
+ * @return A vector containing the formatted card rows.
+ */
+static vector<string> build_card_rows(const Card& card)
+{
+    vector<string> rows;
+
+    string planet = card.getSuit();
+
+    for (char& letter : planet)
+    {
+        letter = static_cast<char>(
+            toupper(static_cast<unsigned char>(letter)));
+    }
+
+    string chargeSymbol = card.getCharge() ? "+" : "-";
+    string chargeText = card.getCharge() ? "POSITIVE" : "NEGATIVE";
+
+    string cardHeader = string(1, card.getValue())
+        + "        " + chargeSymbol;
+
+    string numericValue = to_string(
+        get_card_value(card.getValue()));
+
+    rows.push_back("+" + string(CARD_WIDTH, '-') + "+");
+
+    rows.push_back("|" + centre_text(cardHeader, CARD_WIDTH) + "|");
+
+    rows.push_back("|" + string(CARD_WIDTH, ' ') + "|");
+
+    rows.push_back("|" + centre_text(numericValue, CARD_WIDTH) + "|");
+
+    rows.push_back("|" + string(CARD_WIDTH, ' ') + "|");
+
+    rows.push_back("|" + centre_text(planet, CARD_WIDTH) + "|");
+
+    rows.push_back("|" + centre_text(chargeText, CARD_WIDTH) + "|");
+
+    rows.push_back("+" + string(CARD_WIDTH, '-') + "+");
+
+    return rows;
+}
 
 /**
  * @brief Displays all cards held by a player.
@@ -12,16 +83,46 @@ void display_hand(const Player& player)
 {
     cout << endl;
     cout << player.getName() << "'s hand:" << endl;
+    cout << endl;
 
-    // Iterate through the player's available cards.
+    if (player.getHandSize() == 0)
+    {
+        cout << "No cards available." << endl;
+        return;
+    }
+    // Store the formatted rows of all available cards.
+    vector<vector<string>> cardRows;
+
+    // Construct each card's visual representation.
     for (int i = 0; i < player.getHandSize(); i++)
     {
         Card* card = player.getCard(i);
 
-        // Display the card number and attributes.
-        cout << i + 1 << ". ";
-        display_card(*card);
+        cardRows.push_back(build_card_rows(*card));
     }
+
+    // Render corresponding rows of all cards horizontally.
+    for (size_t row = 0; row < cardRows.front().size(); row++)
+    {
+
+        for (size_t cardIndex = 0;
+            cardIndex < cardRows.size(); cardIndex++)
+        {
+            cout << cardRows[cardIndex][row] << " ";
+        }
+
+        cout << endl;
+    }
+
+    // Display centred card selection numbers.
+    for (int i = 0; i < player.getHandSize(); i++)
+    {
+        string cardNumber = "[" + to_string(i + 1) + "]";
+
+        cout << centre_text(cardNumber, CARD_WIDTH + 2) << " ";
+    }
+
+    cout << endl;
 }
 
 /**
