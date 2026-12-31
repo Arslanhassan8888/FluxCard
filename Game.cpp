@@ -14,9 +14,6 @@ using namespace std;
   */
 void Game::start()
 {
-    // Display the application welcome screen.
-    display_welcome();
-
     // Request and validate the player's name.
     string playerName = get_player_name();
 

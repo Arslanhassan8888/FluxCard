@@ -87,3 +87,9 @@ void display_draw(const std::string& message);
  */
 void display_played_cards(const Player& human,
     const Card& humanCard, const Card& computerCard);
+
+/**
+ * @brief Displays the main menu and validates the user's selection.
+ * @return 1 to play, 2 to exit, or 0 if input is unavailable.
+ */
+int select_main_menu();

@@ -535,6 +535,45 @@ string get_player_name()
 
         return playerName;
     }
+}
+
+/**
+ * @brief Displays the main menu and validates the user's selection.
+ * @return 1 to play, 2 to exit, or 0 if input is unavailable.
+ */
+    int select_main_menu()
+    {
+        string choice;
+
+        cout << endl;
+        display_heading("MAIN MENU");
+
+        cout << endl;
+
+        cout << colour_text("[1] Play Game", UI_GREEN) << endl;
+        cout << colour_text("[2] Exit Game", UI_RED) << endl;
+
+        cout << endl;
+
+        while (true)
+        {
+            cout << colour_text("Select an option (1-2): ", UI_YELLOW);
+
+            if (!getline(cin, choice))
+            {
+                return 0;
+            }
+            if (choice == "1")
+            {
+                return 1;
+            }
+            if (choice == "2")
+            {
+                return 2;
+            }
+
+            cout << colour_text("Invalid option. Please try again.", UI_RED) << endl;
+        }
 
 
 }
