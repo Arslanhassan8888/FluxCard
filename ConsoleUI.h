@@ -40,3 +40,6 @@ void display_welcome();
  * @return The validated name, or an empty string if input fails.
  */
 std::string get_player_name();
+
+void display_greeting(const std::string& playerName,
+    int winningScore);

@@ -44,16 +44,6 @@ void Game::start()
     // Deal five cards to each player.
     deal_cards(flux_deck, human, computer);
 
-    // Display the initial hand sizes and remaining deck size.
-    cout << human.getName() << " cards: "
-        << human.getHandSize() << endl;
-
-    cout << computer.getName() << " cards: "
-        << computer.getHandSize() << endl;
-
-    cout << "Remaining cards: "
-        << flux_deck.getSize() << endl;
-
     // Establish the score required to win the game.
     const int winningScore = 10;
 
@@ -282,15 +272,6 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     // Display the updated scores after round evaluation.
     display_scores(human, computer);
 
-    // Display both hand sizes after playing.
-    cout << endl;
-
-    cout << human.getName() << " cards after playing: "
-        << human.getHandSize() << endl;
-
-    cout << "Computer cards after playing: "
-        << computer.getHandSize() << endl;
-
     // Transfer both played cards to the discard pile.
     flux_deck.discardCard(human_card);
     flux_deck.discardCard(computer_card);
@@ -298,25 +279,6 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     // Draw one replacement card for each player.
     human.addCard(flux_deck.drawCard());
     computer.addCard(flux_deck.drawCard());
-
-    // Display the updated hand sizes and remaining deck size.
-    cout << endl;
-    cout << "Replacement cards dealt." << endl;
-
-    cout << human.getName() << " cards: "
-        << human.getHandSize() << endl;
-
-    cout << "Computer cards: "
-        << computer.getHandSize() << endl;
-
-    cout << "Remaining cards: "
-        << flux_deck.getSize() << endl;
-
-    cout << "Discarded cards: "
-        << flux_deck.getDiscardSize() << endl;
-
-    // Display the human player's updated hand.
-    display_hand(human);
 
     // Indicate that the round completed successfully.
     return true;

@@ -4,11 +4,93 @@
 #include <string>
 #include <vector>
 #include <cctype>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 using namespace std;
 
 // Defines the internal width of each displayed card.
 static constexpr size_t CARD_WIDTH = 12;
+
+
+static bool enable_console_colours()
+{
+#ifdef _WIN32
+
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    DWORD mode = 0;
+
+    if (console == INVALID_HANDLE_VALUE ||
+        console == nullptr ||
+        !GetConsoleMode(console, &mode))
+    {
+        return false;
+    }
+
+    return SetConsoleMode(
+        console,
+        mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING
+    ) != 0;
+
+#else
+
+    return false;
+
+#endif
+}
+
+static string colour_text(const string& text,
+    const string& colour)
+{
+    static const bool coloursEnabled =
+        enable_console_colours();
+
+    if (!coloursEnabled)
+    {
+        return text;
+    }
+
+    return colour + text + "\x1b[0m";
+}
+
+static string get_planet_colour(const string& planet)
+{
+    if (planet == "Mercury")
+    {
+        return "\x1b[38;2;192;192;192m";
+    }
+
+    if (planet == "Venus")
+    {
+        return "\x1b[38;2;234;203;89m";
+    }
+
+    if (planet == "Mars")
+    {
+        return "\x1b[38;2;245;118;118m";
+    }
+
+    if (planet == "Jupiter")
+    {
+        return "\x1b[38;2;245;155;70m";
+    }
+
+    if (planet == "Saturn")
+    {
+        return "\x1b[38;2;178;154;245m";
+    }
+
+    return "\x1b[37m";
+}
+
+static string get_charge_colour(bool positive)
+{
+    return positive
+        ? "\x1b[38;2;83;219;135m"
+        : "\x1b[38;2;245;118;118m";
+}
 
 /**
  * @brief Centres text within a specified display width.
@@ -31,7 +113,7 @@ static string centre_text(const string& text, size_t width)
 }
 
 /**
- * @brief Constructs the individual text rows of a card.
+ * @brief Constructs the individual coloured text rows of a card.
  * @param card Constant reference to the card.
  * @return A vector containing the formatted card rows.
  */
@@ -41,6 +123,9 @@ static vector<string> build_card_rows(const Card& card)
 
     string planet = card.getSuit();
 
+    string planetColour = get_planet_colour(planet);
+    string chargeColour = get_charge_colour(card.getCharge());
+
     for (char& letter : planet)
     {
         letter = static_cast<char>(
@@ -48,29 +133,39 @@ static vector<string> build_card_rows(const Card& card)
     }
 
     string chargeSymbol = card.getCharge() ? "+" : "-";
-    string chargeText = card.getCharge() ? "POSITIVE" : "NEGATIVE";
-
-    string cardHeader = string(1, card.getValue())
-        + "        " + chargeSymbol;
 
     string numericValue = to_string(
         get_card_value(card.getValue()));
 
-    rows.push_back("+" + string(CARD_WIDTH, '-') + "+");
+    string border = "+" + string(CARD_WIDTH, '-') + "+";
 
-    rows.push_back("|" + centre_text(cardHeader, CARD_WIDTH) + "|");
+    rows.push_back(colour_text(border, planetColour));
 
-    rows.push_back("|" + string(CARD_WIDTH, ' ') + "|");
+    rows.push_back(
+        colour_text("| " + string(1, card.getValue())
+            + "        ", planetColour)
+        + colour_text(chargeSymbol, chargeColour)
+        + colour_text(" |", planetColour)
+    );
 
-    rows.push_back("|" + centre_text(numericValue, CARD_WIDTH) + "|");
+    rows.push_back(colour_text(
+        "|" + string(CARD_WIDTH, ' ') + "|", planetColour));
 
-    rows.push_back("|" + string(CARD_WIDTH, ' ') + "|");
+    rows.push_back(colour_text(
+        "|" + centre_text(numericValue, CARD_WIDTH) + "|",
+        planetColour));
 
-    rows.push_back("|" + centre_text(planet, CARD_WIDTH) + "|");
+    rows.push_back(colour_text(
+        "|" + string(CARD_WIDTH, ' ') + "|", planetColour));
 
-    rows.push_back("|" + centre_text(chargeText, CARD_WIDTH) + "|");
+    rows.push_back(colour_text(
+        "|" + centre_text(planet, CARD_WIDTH) + "|",
+        planetColour));
 
-    rows.push_back("+" + string(CARD_WIDTH, '-') + "+");
+    rows.push_back(colour_text(
+        "|" + string(CARD_WIDTH, ' ') + "|", planetColour));
+
+    rows.push_back(colour_text(border, planetColour));
 
     return rows;
 }
@@ -193,8 +288,6 @@ void display_scores(const Player& human, const Player& computer)
  */
 void display_welcome()
 {
-    cout << endl;
-    cout << "     [ A + ] [ D - ] [ E + ]" << endl;
     cout << endl;
     cout << "       F L U X   D E C K" << endl;
     cout << endl;
