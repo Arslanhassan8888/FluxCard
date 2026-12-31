@@ -324,6 +324,7 @@ void display_scores(const Player& human, const Player& computer)
  * @param roundNumber Current round number.
  * @param human Constant reference to the human player.
  * @param computer Constant reference to the computer player.
+ */
 void display_round_info(int roundNumber,
     const Player& human, const Player& computer)
 {
