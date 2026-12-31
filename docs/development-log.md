@@ -804,3 +804,76 @@ However, the total number of rounds is no longer predictable, and tied scores at
 A voluntary quit option is planned as part of the final user interface improvements.
 
 See Test 39 in [Testing Documentation](../testing/testing.md).
+
+## 13. Intelligent Computer Opponent – 30/12/2026
+
+### Problem Analysis
+
+The existing computer opponent always selects the first available card without considering its value, charge or current round number.
+This behaviour provides limited competition and may result in avoidable automatic losses. A tactical selection algorithm was required to improve the gameplay experience.
+
+### ADR-017 – Rule-Based Computer Card Selection
+
+**Alternatives considered:**
+
+- Continue selecting the first available card.
+- Select a random card from the computer's hand.
+- Implement a rule-based tactical selection algorithm.
+
+**Decision:**
+
+Introduce a separate ComputerAI module that evaluates available cards according to their adjusted values and charge preferences.
+
+**Justification:**
+
+A rule-based strategy provides more meaningful competition than first-card or random selection while remaining understandable,efficient and consistent with the existing game rules.
+The algorithm only accesses the computer's own hand and the current round number, preserving fair competition.
+
+### Implementation
+
+ComputerAI.h and ComputerAI.cpp were introduced to separate tactical decision-making from gameplay coordination.
+The select_computer_card() function receives the computer player through a constant reference and evaluates its available cards using a linear search.
+Cards that exceed the permitted numerical range following the round adjustment are excluded from the preferred selection.
+The algorithm prioritises the highest valid adjusted value and uses charge preference when candidate values are equal.
+
+```cpp
+bool preferredCharge = roundNumber % 2 == 0;
+```
+
+The best candidate is updated using the following condition:
+
+```cpp
+if (bestIndex == -1 || value > bestValue ||
+    (value == bestValue && chargeAdvantage && !bestCharge))
+{
+    bestIndex = i;
+    bestValue = value;
+    bestCharge = chargeAdvantage;
+}
+```
+
+If no suitable card exists, the algorithm selects the first available card as a fallback. An empty hand returns -1.
+The existing computer selection was replaced within Game.cpp.
+
+**Before:**
+
+```cpp
+Card* computer_card = computer.playCard(0);
+```
+
+**After:**
+
+```cpp
+int computerIndex = select_computer_card(computer, roundNumber);
+```
+
+The returned index is validated before removing the selected card from the computer's hand.
+
+### Evaluation
+
+The ComputerAI module improves modularity and gameplay competition while preserving fair card selection.
+The algorithm uses a linear search with O(n) time complexity and O(1) additional space complexity.
+Testing confirmed valid card selection, charge preferences and fallback behaviour.
+However, the greedy strategy does not consider future rounds or potential planetary advantages and therefore cannot guarantee victory.
+
+See Tests 40–42 in [Testing Documentation](../testing/testing.md).
