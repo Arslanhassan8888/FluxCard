@@ -11,8 +11,11 @@
 class Card
 {
 private:
+	// Letter representing the card's value (A-E).
 	char value;
+	// Planetary suit associated with the card
 	std::string suit;
+	// True for positive charge, false for negative charge.
 	bool charge;
 
 public:

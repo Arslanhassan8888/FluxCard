@@ -49,5 +49,33 @@ std::string get_player_name();
 void display_greeting(const std::string& playerName,
     int winningScore);
 
+/**
+ * @brief Displays tactical information for the current round.
+ * @param roundNumber Current round number.
+ */
 void display_round_info(int roundNumber,
     const Player& human, const Player& computer);
+
+/**
+ * @brief Displays a stage heading in cyan.
+ * @param message Heading text to display.
+ */
+void display_heading(const std::string& message);
+
+/**
+ * @brief Displays a player victory message in green.
+ * @param message Victory message to display.
+ */
+void display_victory(const std::string& message);
+
+/**
+ * @brief Displays a player defeat message in red.
+ * @param message Defeat message to display.
+ */
+void display_defeat(const std::string& message);
+
+/**
+ * @brief Displays a draw message in yellow.
+ * @param message Draw message to display.
+ */
+void display_draw(const std::string& message);

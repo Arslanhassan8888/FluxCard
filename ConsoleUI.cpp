@@ -73,6 +73,41 @@ static string colour_text(const string& text,
 }
 
 /**
+ * @brief Displays a stage heading in cyan.
+ * @param message Heading text to display.
+ */
+void display_heading(const string& message)
+{
+    cout << colour_text(message, UI_CYAN) << endl;
+}
+
+/**
+ * @brief Displays a player victory message in green.
+ * @param message Victory message to display.
+ */
+void display_victory(const string& message)
+{
+    cout << colour_text(message, UI_GREEN) << endl;
+}
+
+/**
+ * @brief Displays a player defeat message in red.
+ * @param message Defeat message to display.
+ */
+void display_defeat(const string& message)
+{
+    cout << colour_text(message, UI_RED) << endl;
+}
+
+/**
+ * @brief Displays a draw message in yellow.
+ * @param message Draw message to display.
+ */
+void display_draw(const string& message)
+{
+    cout << colour_text(message, UI_YELLOW) << endl;
+}
+/**
  * @brief Determines the display colour of a planetary suit.
  * @param planet Name of the planet.
  * @return Corresponding ANSI colour escape sequence.
@@ -322,8 +357,6 @@ void display_scores(const Player& human, const Player& computer)
 /**
  * @brief Displays tactical information for the current round.
  * @param roundNumber Current round number.
- * @param human Constant reference to the human player.
- * @param computer Constant reference to the computer player.
  */
 void display_round_info(int roundNumber,
     const Player& human, const Player& computer)
@@ -338,9 +371,6 @@ void display_round_info(int roundNumber,
     cout << endl;
 
     cout << colour_text(roundTitle, UI_CYAN) << endl;
-
-    // Reuse the existing scoreboard.
-    display_scores(human, computer);
 
     cout << endl;
 
@@ -434,7 +464,7 @@ string get_player_name()
         // Reject empty names or names containing only spaces or tabs.
         if (first == string::npos)
         {
-            cout << colour_text ("Please enter a valid name.", UI_RED) << endl;
+            cout << colour_text("Please enter a valid name.", UI_RED) << endl;
             continue;
         }
 
@@ -447,4 +477,6 @@ string get_player_name()
 
         return playerName;
     }
+
+
 }

@@ -73,11 +73,11 @@ void Game::start()
     // Determine the overall winner using cumulative scores.
     if (human.getScore() > computer.getScore())
     {
-        cout << human.getName() << " wins the game!" << endl;
+        display_victory(human.getName() + " wins the game!");
     }
     else
     {
-        cout << "Computer wins the game!" << endl;
+        display_defeat("Computer wins the game!");
     }
 }
 /**
@@ -113,7 +113,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
     }
 
     // Display the tactical information for the current round.
-    display_round_info(roundNumber, human, computer);
+    display_round_info(roundNumber);
 
     // Display the human player's hand.
     display_hand(human);
@@ -168,7 +168,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         human_value = adjust_card_value(human_value, roundNumber);
 
         cout << endl;
-        cout << "Stage 1 - Round adjustment" << endl;
+        display_heading("Stage 1 - Round adjustment");
 
         cout << human.getName() << " adjusted value: " << human_value << endl;
         cout << "Computer adjusted value: " << computer_value << endl;
@@ -180,18 +180,18 @@ bool Game::play_game(Deck& flux_deck, Player& human,
         // Determine automatic losses or draws before further comparisons.
         if (humanOutsideRange && computerOutsideRange)
         {
-            cout << "A draw! Both cards are outside the permitted range." << endl;
+            display_draw("A draw! Both cards are outside the permitted range.");
             cout << "Neither player receives a point." << endl;
         }
         else if (humanOutsideRange)
         {
             computer.addPoint();
-            cout << "Computer wins automatically!" << endl;
+            display_defeat("Computer wins automatically!");
         }
         else if (computerOutsideRange)
         {
             human.addPoint();
-            cout << human.getName() << " wins automatically!" << endl;
+            display_victory(human.getName() + " wins automatically!");
         }
         else
         {
@@ -207,7 +207,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
             computer_value += computerBonus;
 
             cout << endl;
-            cout << "Stage 2 - Planetary comparison" << endl;
+            display_heading("Stage 2 - Planetary comparison");
 
             cout << human.getName() << " planetary bonus: +" << humanBonus << endl;
             cout << "Computer planetary bonus: +" << computerBonus << endl;
@@ -216,18 +216,18 @@ bool Game::play_game(Deck& flux_deck, Player& human,
             cout << "Computer adjusted value: " << computer_value << endl;
 
             cout << endl;
-            cout << "Stage 3 - Final comparison" << endl;
+            display_heading("Stage 3 - Final comparison");
 
             // Determine the winner using the adjusted numerical values.
             if (computer_value > human_value)
             {
                 computer.addPoint();
-                cout << "Computer wins!" << endl;
+                display_defeat("Computer wins!");
             }
             else if (human_value > computer_value)
             {
                 human.addPoint();
-                cout << human.getName() << " wins!" << endl;
+                display_victory(human.getName() + " wins!");
             }
             else
             {
@@ -243,12 +243,12 @@ bool Game::play_game(Deck& flux_deck, Player& human,
                 if (chargeResult == 1)
                 {
                     human.addPoint();
-                    cout << human.getName() << " wins by charge comparison!" << endl;
+                    display_victory(human.getName() + " wins by charge comparison!");
                 }
                 else if (chargeResult == -1)
                 {
                     computer.addPoint();
-                    cout << "Computer wins by charge comparison!" << endl;
+                    display_defeat("Computer wins by charge comparison!");
                 }
                 else
                 {
@@ -256,7 +256,7 @@ bool Game::play_game(Deck& flux_deck, Player& human,
                     human.addPoint();
                     computer.addPoint();
 
-                    cout << "A draw! Both cards have equal values and charges." << endl;
+                    display_draw("A draw! Both cards have equal values and charges.");
                 }
             }
         }

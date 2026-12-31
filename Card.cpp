@@ -4,6 +4,9 @@ using namespace std;
 
 /**
  * @brief Creates a card with its letter, planet and charge.
+ * @param cardValue Letter representing the card's numerical value.
+ * @param cardSuit Planet associated with the card.
+ * @param cardCharge True for positive charge, false for negative.
  */
 Card::Card(char cardValue, string cardSuit, bool cardCharge)
 {
